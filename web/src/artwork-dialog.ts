@@ -7,7 +7,6 @@ export class ArtworkDialog {
   readonly #title: HTMLElement;
   readonly #kicker: HTMLElement;
   readonly #image: HTMLCanvasElement;
-  readonly #content: HTMLElement;
   readonly #metadata: HTMLElement;
   readonly #review: HTMLElement;
   readonly #copy: UiCopy;
@@ -21,7 +20,6 @@ export class ArtworkDialog {
     this.#title = required(element, "[data-artwork-title]");
     this.#kicker = required(element, "[data-artwork-kicker]");
     this.#image = required<HTMLCanvasElement>(element, "[data-artwork-image]");
-    this.#content = required(element, "[data-artwork-dialog-content]");
     this.#metadata = required(element, "[data-artwork-metadata]");
     this.#review = required(element, "[data-artwork-review]");
     required<HTMLButtonElement>(element, "[data-close-artwork]").addEventListener("click", () => {
@@ -68,10 +66,12 @@ export class ArtworkDialog {
     this.#metadata.replaceChildren(
       metadataRow(this.#copy.author, artwork.author),
       metadataRow(this.#copy.century, artwork.century),
-      ...optionalRows(artwork, this.#copy),
+      ...(artwork.styles.length > 0
+        ? [metadataRow(this.#copy.styles, artwork.styles.join(", "))]
+        : []),
     );
     this.#review.innerHTML = renderReviewMarkdown(artwork.review_markdown);
-    this.#content.scrollTop = 0;
+    this.#review.scrollTop = 0;
     if (!this.element.open) this.element.showModal();
     required<HTMLButtonElement>(this.element, "[data-close-artwork]").focus();
   }
@@ -92,17 +92,6 @@ export class ArtworkDialog {
     this.#image.setAttribute("aria-label", label);
     this.#image.title = label;
   }
-}
-
-function optionalRows(artwork: ContentArtwork, copy: UiCopy): HTMLElement[] {
-  const rows: HTMLElement[] = [];
-  if (artwork.styles.length > 0) rows.push(metadataRow(copy.styles, artwork.styles.join(", ")));
-  if (artwork.deities.length > 0) rows.push(metadataRow(copy.deities, artwork.deities.join(", ")));
-  if (artwork.mortals.length > 0) rows.push(metadataRow(copy.mortals, artwork.mortals.join(", ")));
-  if (artwork.museum !== null && artwork.museum.trim() !== "") {
-    rows.push(metadataRow(copy.museum, artwork.museum));
-  }
-  return rows;
 }
 
 function metadataRow(label: string, value: string): HTMLElement {

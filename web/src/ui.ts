@@ -87,8 +87,8 @@ export function createViewerUI(root: HTMLElement, language: Language, copy: UiCo
             <p class="eyebrow" data-artwork-kicker></p>
             <h2 id="artwork-dialog-title" data-artwork-title></h2>
             <button class="dialog-close" type="button" data-close-artwork aria-label="${copy.closeArtwork}">×</button>
+            <dl class="artwork-metadata" data-artwork-metadata></dl>
           </header>
-          <dl class="artwork-metadata" data-artwork-metadata></dl>
           <div class="review" data-artwork-review></div>
         </section>
       </article>
