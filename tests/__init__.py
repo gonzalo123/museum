@@ -1,0 +1,1 @@
+"""Virtual Museum test suite."""

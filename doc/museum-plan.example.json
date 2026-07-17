@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "plan_version": 1,
+  "title": "Aretusa: a MuseumPlan validation example",
+  "thesis": "A minimal room used to verify the declarative planning contract.",
+  "request": {
+    "prompt": "Create a one-work validation exhibition about Aretusa.",
+    "century": "XIX",
+    "artwork_count": 1,
+    "room_count": 1,
+    "required_artwork_ids": [
+      "242071c1640a803bba34c7829e4cb2d7"
+    ],
+    "excluded_artwork_ids": [],
+    "final_artwork_id": "242071c1640a803bba34c7829e4cb2d7"
+  },
+  "entrance_room_id": "aretusa-room",
+  "rooms": [
+    {
+      "id": "aretusa-room",
+      "title": "Aretusa",
+      "dimensions": {
+        "width": 8.0,
+        "depth": 8.0,
+        "height": 4.2
+      },
+      "atmosphere": {
+        "mood": "open_daylight",
+        "ambient_brightness": 0.75,
+        "light_temperature": "neutral"
+      },
+      "artworks": [
+        {
+          "artwork_id": "242071c1640a803bba34c7829e4cb2d7",
+          "wall": "north",
+          "position": 0.5,
+          "display_width": 1.35,
+          "center_height": 1.55,
+          "lighting": "standard",
+          "show_label": true,
+          "focal_point": true
+        }
+      ]
+    }
+  ],
+  "connections": [],
+  "route": [
+    {
+      "room_id": "aretusa-room",
+      "artwork_id": "242071c1640a803bba34c7829e4cb2d7"
+    }
+  ]
+}

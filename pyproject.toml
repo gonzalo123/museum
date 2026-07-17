@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "virtual-museum"
+version = "0.1.0"
+description = "AI-curated virtual museum proof of concept"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "markdown-it-py>=4.0.0,<5",
+    "pillow>=11.0.0,<13",
+    "pydantic>=2.0.0,<3",
+]
+
+[project.optional-dependencies]
+llm = [
+    "boto3>=1.42,<2",
+]
+
+[project.scripts]
+museum = "virtual_museum.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15.0,<2",
+    "pytest>=8.0.0,<10",
+    "ruff>=0.11.0,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/virtual_museum"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers -ra"
+testpaths = ["tests"]
+markers = [
+    "blender_integration: tests that require a Blender 4.5-or-later executable",
+    "museum_integration: tests that require Blender for the complete two-room museum",
+    "llm_integration: tests that require boto3, Bedrock configuration, credentials and network",
+    "repository_data: smoke tests that inspect the local db/ export when available",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["src", "tests"]
