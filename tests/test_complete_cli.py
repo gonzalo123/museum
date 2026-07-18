@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum.cli import main
+from cli import main
 
 from .blender_fixture import build_blender_slice_inputs
 
@@ -30,7 +30,8 @@ def test_complete_build_dry_run_reports_derived_scope(
 
     assert result == 0
     stdout = capsys.readouterr().out
-    assert stdout.startswith("Valid complete museum dry run: 2 room(s), 8 artwork(s)")
+    assert "museum exhibitions build --slug ninfas" in stdout
+    assert "Valid complete museum dry run: 2 room(s), 8 artwork(s)" in stdout
     assert "blender_museum_entrypoint.py" in stdout
     assert not output.exists()
 

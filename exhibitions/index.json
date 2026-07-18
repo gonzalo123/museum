@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "exhibitions": [
+    {
+      "slug": "ninfas",
+      "status": "published",
+      "summary": "Ocho encuentros entre cuerpo, paisaje, deseo y acción colectiva.",
+      "plan_path": "output/plans/nymphs/revisions/museum-plan.v0002.json",
+      "cover_source": "exhibitions/ninfas/cover.png",
+      "localizations": {
+        "en": {
+          "summary": "Eight encounters with body, landscape, desire and collective action.",
+          "content_path": "exhibitions/ninfas/locales/en.json"
+        }
+      }
+    }
+  ]
+}

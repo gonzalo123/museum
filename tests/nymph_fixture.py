@@ -1,8 +1,8 @@
 """Synthetic records for the deterministic nymph exhibition tests."""
 
-from virtual_museum.catalog.models import Artwork, ArtworkImage, Catalog, CatalogSource
-from virtual_museum.curator.nymphs import ROUTE_ARTWORK_IDS
-from virtual_museum.planning.models import ExhibitionRequest
+from catalog.models import Artwork, ArtworkImage, Catalog, CatalogSource
+from curator.nymphs import ROUTE_ARTWORK_IDS
+from planning.models import ExhibitionRequest
 
 ASPECT_RATIOS = (0.72, 0.40, 1.11, 2.06, 1.66, 0.69, 0.59, 1.47)
 

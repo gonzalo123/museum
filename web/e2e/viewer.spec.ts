@@ -26,7 +26,7 @@ test.beforeEach(async ({ page }) => {
     }
   });
   page.on("pageerror", (error) => failures.push(error.message));
-  await page.goto("/");
+  await page.goto("/?exhibition=ninfas");
   await expect(page.getByRole("button", { name: "Entrar al museo" })).toBeEnabled({
     timeout: 30_000,
   });
@@ -68,7 +68,7 @@ test("keeps the artwork visible while its description scrolls", async ({ page })
   await page.locator("[data-route-list] button").first().click({ force: true });
   const dialog = page.getByRole("dialog", { name: "Aretusa" });
   const image = dialog.locator("[data-artwork-image]");
-  const content = dialog.locator("[data-artwork-dialog-content]");
+  const content = dialog.locator("[data-artwork-review]");
   await expect(image).toHaveAttribute("data-rendered", "true");
   const before = await image.boundingBox();
   await content.evaluate((element) => {
@@ -99,7 +99,7 @@ test("expands an artwork image to the full screen and restores the record", asyn
 test("supports a stable artwork deep link and browser history", async ({ page }) => {
   const aretusa = "242071c1640a803bba34c7829e4cb2d7";
   const oceanids = "314071c1640a802e8db1eea183048bdc";
-  await page.goto(`/#artwork=${aretusa}`);
+  await page.goto(`/?exhibition=ninfas#artwork=${aretusa}`);
   await expect(page.getByRole("dialog", { name: "Aretusa" })).toBeVisible({ timeout: 30_000 });
   await page.evaluate((id) => {
     window.location.hash = `artwork=${id}`;
@@ -128,7 +128,7 @@ test("switches the complete visit to English and remembers the preference", asyn
     timeout: 30_000,
   });
   await page.getByRole("button", { name: "Tour and artworks" }).click({ force: true });
-  await expect(page.getByRole("heading", { name: "The eight artworks" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Exhibition artworks" })).toBeVisible();
   await page.locator("[data-route-list] button").first().click({ force: true });
   const dialog = page.getByRole("dialog", { name: "Arethusa" });
   await expect(dialog).toBeVisible();

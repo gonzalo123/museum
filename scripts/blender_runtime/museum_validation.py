@@ -28,30 +28,27 @@ def validate_complete_scene(spec, build_spec_path):
         errors.append(f"MISSING_OBJECT [{name}]: Required complete-scene object is absent.")
     for name in sorted(names - expected):
         errors.append(f"UNEXPECTED_OBJECT [{name}]: Object is not in the complete build spec.")
-    _validate_counts(errors)
+    _validate_counts(spec, errors)
     _validate_architecture(spec, errors)
     _validate_room_fills(spec, errors)
     rooms = {room["id"]: room for room in spec["rooms"]}
     intervals = {}
-    focal = []
     for painting in spec["paintings"]:
         _validate_painting(painting, rooms[painting["room_id"]], build_spec_path, errors)
         key = (painting["room_id"], painting["wall"])
         center = painting["position"] * _wall_length(rooms[painting["room_id"]], painting["wall"])
         half = painting["display_width"] / 2 + FRAME_BORDER
         intervals.setdefault(key, []).append((center - half, center + half, painting["artwork_id"]))
-        if painting["focal_point"]:
-            focal.append(painting["artwork_id"])
+        if (painting["lighting"] == "focal") != painting["focal_point"]:
+            errors.append(
+                f"FOCAL_LIGHTING [{painting['artwork_id']}]: focal point and lighting differ."
+            )
     for key, values in intervals.items():
         ordered = sorted(values)
         for previous, current in pairwise(ordered):
             if current[0] + TOLERANCE < previous[1]:
                 errors.append(f"FRAME_OVERLAP [{key}]: {previous[2]} and {current[2]} overlap.")
-    if focal != [spec["paintings"][3]["artwork_id"], spec["paintings"][7]["artwork_id"]]:
-        errors.append("FOCAL_IDENTITY: Only Las Nereidas and Las Oceánides may be focal.")
-    if spec["paintings"][-1]["wall"] != "east":
-        errors.append("FINAL_WALL: Las Oceánides must occupy the final east wall.")
-    _validate_clear_passage(errors)
+    _validate_clear_passage(spec, errors)
     return sorted(set(errors))
 
 
@@ -98,20 +95,28 @@ def semantic_scene_sha256():
 
 
 def _expected_names(spec):
-    names = {
-        "VM_ARCH_bodies-of-nature_floor",
-        "VM_ARCH_desire-and-response_floor",
-        "VM_CORRIDOR_floor",
-        "VM_CORRIDOR_wall_north",
-        "VM_CORRIDOR_wall_south",
-        "VM_CORRIDOR_ceiling",
-        "fill_bodies-of-nature",
-        "fill_desire-and-response",
-        "visitor_spawn",
-        "camera_visitor_spawn",
-    }
+    names = {"visitor_spawn", "camera_visitor_spawn"}
     for room in spec["rooms"]:
-        connected = "east" if room["id"] == "bodies-of-nature" else "west"
+        names.update({f"VM_ARCH_{room['id']}_floor", f"fill_{room['id']}"})
+    if spec["connections"]:
+        names.update(
+            {
+                "VM_CORRIDOR_floor",
+                "VM_CORRIDOR_wall_a",
+                "VM_CORRIDOR_wall_b",
+                "VM_CORRIDOR_ceiling",
+            }
+        )
+    for room in spec["rooms"]:
+        connected = None
+        if spec["connections"]:
+            connection = spec["connections"][0]
+            endpoint = (
+                connection["from_endpoint"]
+                if connection["from_endpoint"]["room_id"] == room["id"]
+                else connection["to_endpoint"]
+            )
+            connected = endpoint["wall"]
         for wall in ("north", "east", "south", "west"):
             base = f"VM_ARCH_{room['id']}_wall_{wall}"
             if wall == connected:
@@ -133,20 +138,29 @@ def _expected_names(spec):
     return names
 
 
-def _validate_counts(errors):
+def _validate_counts(spec, errors):
     objects = list(bpy.context.scene.objects)
+    room_count = len(spec["rooms"])
+    artwork_count = len(spec["paintings"])
+    connection_count = len(spec["connections"])
     checks = {
-        "paintings": (sum(item.name.startswith("artwork_") for item in objects), 8),
-        "frames": (sum(item.name.startswith("frame_") for item in objects), 8),
-        "labels": (sum(item.name.startswith("label_anchor_") for item in objects), 8),
-        "route stops": (sum(item.name.startswith("route_stop_") for item in objects), 8),
-        "painting lights": (sum(item.name.startswith("light_") for item in objects), 8),
-        "fills": (sum(item.name.startswith("fill_") for item in objects), 2),
+        "paintings": (sum(item.name.startswith("artwork_") for item in objects), artwork_count),
+        "frames": (sum(item.name.startswith("frame_") for item in objects), artwork_count),
+        "labels": (sum(item.name.startswith("label_anchor_") for item in objects), artwork_count),
+        "route stops": (
+            sum(item.name.startswith("route_stop_") for item in objects),
+            artwork_count,
+        ),
+        "painting lights": (sum(item.name.startswith("light_") for item in objects), artwork_count),
+        "fills": (sum(item.name.startswith("fill_") for item in objects), room_count),
         "wall segments": (
             sum(item.name.startswith("VM_ARCH_") and "_wall_" in item.name for item in objects),
-            12,
+            4 if room_count == 1 else 12,
         ),
-        "corridor segments": (sum(item.name.startswith("VM_CORRIDOR_") for item in objects), 4),
+        "corridor segments": (
+            sum(item.name.startswith("VM_CORRIDOR_") for item in objects),
+            connection_count * 4,
+        ),
     }
     for label, (actual, expected) in checks.items():
         if actual != expected:
@@ -155,26 +169,37 @@ def _validate_counts(errors):
 
 def _validate_architecture(spec, errors):
     collections = {collection.name for collection in bpy.data.collections}
-    expected = {
-        "VM_ROOM_bodies-of-nature",
-        "VM_ROOM_desire-and-response",
-        "VM_CONNECTION_nature-to-desire",
-    }
+    expected = {f"VM_ROOM_{room['id']}" for room in spec["rooms"]}
+    expected.update(f"VM_CONNECTION_{connection['id']}" for connection in spec["connections"])
     if not expected.issubset(collections):
         errors.append("COLLECTION_IDENTITY: Complete room/connection collections are absent.")
-    corridor = spec["connections"][0]
-    corridor_expected = {
-        "VM_CORRIDOR_floor": (2.0, 1.8, 0.1),
-        "VM_CORRIDOR_wall_north": (1.6, 0.2, 2.4),
-        "VM_CORRIDOR_wall_south": (1.6, 0.2, 2.4),
-        "VM_CORRIDOR_ceiling": (1.6, 1.8, 0.1),
-    }
-    for name, dimensions in corridor_expected.items():
-        item = bpy.data.objects.get(name)
-        if item is not None and not _close(item.dimensions, dimensions):
-            errors.append(f"CORRIDOR_DIMENSION [{name}]: Dimensions differ from adapter policy.")
-        if item is not None and item.get("connection_id") != corridor["id"]:
-            errors.append(f"CORRIDOR_PROPERTY [{name}]: connection_id is absent.")
+    if spec["connections"]:
+        corridor = spec["connections"][0]
+        length = corridor["corridor_length"]
+        width = corridor["doorway_width"]
+        inner = length - 0.4
+        if corridor["axis"] == "x":
+            floor_dimensions = (length, width, 0.1)
+            side_dimensions = (inner, 0.2, 2.4)
+            ceiling_dimensions = (inner, width, 0.1)
+        else:
+            floor_dimensions = (width, length, 0.1)
+            side_dimensions = (0.2, inner, 2.4)
+            ceiling_dimensions = (width, inner, 0.1)
+        corridor_expected = {
+            "VM_CORRIDOR_floor": floor_dimensions,
+            "VM_CORRIDOR_wall_a": side_dimensions,
+            "VM_CORRIDOR_wall_b": side_dimensions,
+            "VM_CORRIDOR_ceiling": ceiling_dimensions,
+        }
+        for name, dimensions in corridor_expected.items():
+            item = bpy.data.objects.get(name)
+            if item is not None and not _close(item.dimensions, dimensions):
+                errors.append(
+                    f"CORRIDOR_DIMENSION [{name}]: Dimensions differ from adapter policy."
+                )
+            if item is not None and item.get("connection_id") != corridor["id"]:
+                errors.append(f"CORRIDOR_PROPERTY [{name}]: connection_id is absent.")
     for item in bpy.context.scene.objects:
         if item.name.startswith(("VM_ARCH_", "VM_CORRIDOR_")) and item.get("collider") is not True:
             errors.append(f"COLLIDER_PROPERTY [{item.name}]: Architecture must be a collider.")
@@ -242,14 +267,20 @@ def _validate_painting(painting, room, build_spec_path, errors):
             errors.append(f"LIGHT_MAPPING [{artwork_id}]: Semantic mapping differs.")
 
 
-def _validate_clear_passage(errors):
+def _validate_clear_passage(spec, errors):
+    if not spec["connections"]:
+        return
+    connection = spec["connections"][0]
     colliders = [
         item
         for item in bpy.context.scene.objects
         if item.type == "MESH" and item.get("collider") is True
     ]
+    ox, oy, _ = connection["corridor_origin"]
+    length = connection["corridor_length"] + 2.0
     for index in range(17):
-        point = (4.5 + index * 0.25, 0.0, 1.2)
+        offset = -length / 2 + index * length / 16
+        point = (ox + offset, oy, 1.2) if connection["axis"] == "x" else (ox, oy + offset, 1.2)
         blocking = [item.name for item in colliders if _inside_world_bounds(point, item)]
         if blocking:
             errors.append(f"PASSAGE_BLOCKED [{point[0]:.2f}]: {sorted(blocking)}")

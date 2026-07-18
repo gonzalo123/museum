@@ -9,8 +9,8 @@
   "scripts": {
     "dev": "vite",
     "preview": "vite preview",
-    "assets": "tsx scripts/sync-assets.ts",
-    "build": "vite build && tsx scripts/check-budgets.ts",
+    "assets": "cd .. && uv run museum exhibitions publish --registry exhibitions/index.json --output-root output/exhibitions --public-root web/public/generated/exhibitions",
+    "build": "vite build && node --import tsx scripts/check-budgets.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:e2e:base": "VITE_BASE_PATH=/museum/ VITE_E2E=1 npm run build && NESTED_BASE=1 playwright test e2e/base-path.spec.ts --project desktop",

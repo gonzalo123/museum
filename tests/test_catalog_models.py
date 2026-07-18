@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from virtual_museum.catalog.models import Artwork, ArtworkImage
+from catalog.models import Artwork, ArtworkImage
 
 
 def test_artwork_rejects_unknown_fields() -> None:

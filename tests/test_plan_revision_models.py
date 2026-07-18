@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from virtual_museum.planning.revisions.models import (
+from planning.revisions.models import (
     ArtifactDescriptor,
     RevisionEntry,
     normalize_revision_message,

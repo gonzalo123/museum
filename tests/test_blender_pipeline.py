@@ -8,10 +8,10 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from virtual_museum.blender.artifacts import directory_manifest
-from virtual_museum.blender.command import BlenderCommandError
-from virtual_museum.blender.pipeline import build_blender_slice
-from virtual_museum.blender.prepare import sha256_file
+from blender.artifacts import directory_manifest
+from blender.command import BlenderCommandError
+from blender.pipeline import build_blender_slice
+from blender.prepare import sha256_file
 
 from .blender_fixture import build_blender_slice_inputs
 

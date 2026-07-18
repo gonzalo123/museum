@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum.blender.command import (
+from blender.command import (
     BlenderCommandError,
     build_blender_command,
     probe_blender_version,

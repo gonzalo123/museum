@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum import __version__
-from virtual_museum.cli import build_parser, main
+from cli import build_parser, main
+from museum import __version__
 
 from .catalog_fixture import build_synthetic_export
 

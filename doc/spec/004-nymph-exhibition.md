@@ -221,7 +221,7 @@ uv run museum validate-plan \
 Suggested structure:
 
 ```text
-src/virtual_museum/
+src/
 ├── curator/
 │   ├── __init__.py
 │   ├── interface.py

@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from virtual_museum.blender.models import BlenderBuildSpec, BlenderPaintingSpec
-from virtual_museum.blender.prepare import prepare_blender_slice
+from blender.models import BlenderBuildSpec, BlenderPaintingSpec
+from blender.prepare import prepare_blender_slice
 
 from .blender_fixture import build_blender_slice_inputs
 

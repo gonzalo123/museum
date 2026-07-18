@@ -4,9 +4,9 @@ from pathlib import Path
 
 from PIL import Image
 
-from virtual_museum.catalog.json_io import write_json_atomic
-from virtual_museum.catalog.models import CatalogSource
-from virtual_museum.planning.generate import generate_nymph_exhibition
+from catalog.json_io import write_json_atomic
+from catalog.models import CatalogSource
+from planning.generate import generate_nymph_exhibition
 
 from .nymph_fixture import build_nymph_catalog
 

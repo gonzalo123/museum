@@ -5,17 +5,17 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from virtual_museum.curator.llm.context import build_curation_context
-from virtual_museum.curator.llm.errors import CurationError
-from virtual_museum.curator.llm.models import (
+from curator.llm.context import build_curation_context
+from curator.llm.errors import CurationError
+from curator.llm.models import (
     CompletionRequest,
     TokenUsage,
     normalize_instruction,
 )
-from virtual_museum.curator.llm.policy import normalize_candidate, policy_issues
-from virtual_museum.curator.llm.prompt import build_initial_messages
-from virtual_museum.curator.nymphs import NymphExhibitionCurator
-from virtual_museum.planning.revisions.serialization import sha256_bytes
+from curator.llm.policy import normalize_candidate, policy_issues
+from curator.llm.prompt import build_initial_messages
+from curator.nymphs import NymphExhibitionCurator
+from planning.revisions.serialization import sha256_bytes
 
 from .llm_fixture import INSTRUCTION, candidate_plan
 from .nymph_fixture import build_nymph_catalog, build_nymph_request

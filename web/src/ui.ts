@@ -22,6 +22,7 @@ export function createViewerUI(root: HTMLElement, language: Language, copy: UiCo
         <p class="load-status" role="status" aria-live="polite" data-load-status>${copy.preparing}</p>
         <div class="welcome-actions">
           <button class="primary" type="button" data-enter disabled>${copy.enter}</button>
+          <button type="button" data-back-exhibitions>${copy.backToExhibitions}</button>
           <button type="button" data-open-route>${copy.routeAndWorks}</button>
           <button type="button" data-open-help>${copy.howToVisit}</button>
           ${languageSelector}
@@ -38,13 +39,14 @@ export function createViewerUI(root: HTMLElement, language: Language, copy: UiCo
         <h2 data-fatal-title>${copy.fatalTitle}</h2>
         <p data-fatal-message></p>
         <button class="primary" type="button" data-retry>${copy.retry}</button>
+        <button type="button" data-back-exhibitions>${copy.backToExhibitions}</button>
         <button type="button" data-fatal-route hidden>${copy.consultRoute}</button>
       </section>
       <header class="hud" data-hud hidden>
         <div class="hud-place">
           <span data-room></span>
-          <strong data-route-title>Aretusa</strong>
-          <span data-route-progress>1/8</span>
+          <strong data-route-title></strong>
+          <span data-route-progress>1/1</span>
         </div>
         <div class="guidance" aria-hidden="true">
           <span class="guidance-arrow" data-guidance-arrow>↑</span>
@@ -52,6 +54,7 @@ export function createViewerUI(root: HTMLElement, language: Language, copy: UiCo
           <span data-guidance-distance></span>
         </div>
         <nav aria-label="${copy.visitControls}">
+          <button type="button" data-back-exhibitions>${copy.backToExhibitions}</button>
           <button type="button" data-previous aria-label="${copy.previousArtwork}">←</button>
           <button type="button" data-next aria-label="${copy.nextArtwork}">→</button>
           <button type="button" data-hud-route>${copy.works}</button>
@@ -171,6 +174,7 @@ export function createViewerUI(root: HTMLElement, language: Language, copy: UiCo
     minimapCanvas: get<HTMLCanvasElement>(root, "[data-minimap-canvas]"),
     navigationPreset: get<HTMLSelectElement>(root, "[data-navigation-preset]"),
     languageSelectors: Array.from(root.querySelectorAll<HTMLSelectElement>("[data-language]")),
+    backButtons: Array.from(root.querySelectorAll<HTMLButtonElement>("[data-back-exhibitions]")),
     isTouch,
   };
 }

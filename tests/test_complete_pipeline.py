@@ -9,9 +9,9 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from virtual_museum.blender.artifacts import BlenderArtifactError, directory_manifest
-from virtual_museum.blender.complete_pipeline import build_complete_museum
-from virtual_museum.blender.prepare import sha256_file
+from blender.artifacts import BlenderArtifactError, directory_manifest
+from blender.complete_pipeline import build_complete_museum
+from blender.prepare import sha256_file
 
 from .blender_fixture import build_blender_slice_inputs
 
@@ -98,35 +98,35 @@ def _fake_complete_blender(
         content = json.loads((output / "museum-content.json").read_text(encoding="utf-8"))
         (output / "museum.blend").write_bytes(b"BLENDER-v005mock")
         _write_mock_glb(output / "museum.glb", content, valid=valid_glb)
-        for filename in ("preview.png", "preview-room2.png", "preview-final.png"):
+        preview_names = tuple(preview["filename"] for preview in spec["previews"])
+        for filename in preview_names:
             Image.new("RGB", (960, 540), "white").save(output / filename)
         artifact_names = (
             "museum.blend",
             "museum.glb",
             "museum-content.json",
             "museum-plan.v1.json",
-            "preview.png",
-            "preview-room2.png",
-            "preview-final.png",
+            *preview_names,
         )
         report = {
-            "schema_version": "1.0",
+            "schema_version": "2.0",
             "status": "success",
             "blender_version": "5.2.0",
-            "room_count": 2,
-            "connection_count": 1,
+            "exhibition_slug": spec["exhibition_slug"],
+            "room_count": len(spec["rooms"]),
+            "connection_count": len(spec["connections"]),
             "artwork_ids": [item["artwork_id"] for item in spec["route"]],
             "object_counts": {
-                "room_collections": 2,
-                "room_floors": 2,
-                "wall_segments": 12,
-                "corridor_segments": 4,
-                "paintings": 8,
-                "frames": 8,
-                "label_anchors": 8,
-                "route_stops": 8,
-                "painting_lights": 8,
-                "room_fills": 2,
+                "room_collections": len(spec["rooms"]),
+                "room_floors": len(spec["rooms"]),
+                "wall_segments": 4 if len(spec["rooms"]) == 1 else 12,
+                "corridor_segments": 0 if len(spec["connections"]) == 0 else 4,
+                "paintings": len(spec["paintings"]),
+                "frames": len(spec["paintings"]),
+                "label_anchors": len(spec["paintings"]),
+                "route_stops": len(spec["route"]),
+                "painting_lights": len(spec["paintings"]),
+                "room_fills": len(spec["rooms"]),
                 "visitor_spawns": 1,
                 "exported_cameras": 1,
             },
@@ -167,15 +167,23 @@ def _write_mock_glb(path: Path, content: dict[str, object], *, valid: bool) -> N
     ]
     if not valid:
         interactive.pop()
+    rooms = content["rooms"]
+    assert isinstance(rooms, list)
+    connection_id = content["connection_id"]
+    wall_count = 4 if connection_id is None else 12
     collider_names = [
-        "VM_ARCH_bodies-of-nature_floor",
-        "VM_ARCH_desire-and-response_floor",
-        *[f"VM_ARCH_wall_{index}" for index in range(12)],
-        "VM_CORRIDOR_floor",
-        "VM_CORRIDOR_wall_north",
-        "VM_CORRIDOR_wall_south",
-        "VM_CORRIDOR_ceiling",
+        *[f"VM_ARCH_{room['id']}_floor" for room in rooms],
+        *[f"VM_ARCH_wall_{index}" for index in range(wall_count)],
     ]
+    if connection_id is not None:
+        collider_names.extend(
+            [
+                "VM_CORRIDOR_floor",
+                "VM_CORRIDOR_wall_a",
+                "VM_CORRIDOR_wall_b",
+                "VM_CORRIDOR_ceiling",
+            ]
+        )
     gltf = {
         "asset": {"version": "2.0"},
         "nodes": [
@@ -187,19 +195,16 @@ def _write_mock_glb(path: Path, content: dict[str, object], *, valid: bool) -> N
                     "extras": {"lighting_role": "room_fill"},
                     "extensions": {"KHR_lights_punctual": {"light": index}},
                 }
-                for index, room_id in enumerate(
-                    ("bodies-of-nature", "desire-and-response"), start=8
-                )
+                for index, room_id in enumerate((room["id"] for room in rooms), start=len(artworks))
             ],
             {"name": "camera_visitor_spawn", "camera": 0},
         ],
-        "images": [{"bufferView": index} for index in range(8)],
-        "textures": [{"source": index} for index in range(8)],
+        "images": [{"bufferView": index} for index in range(len(artworks))],
+        "textures": [{"source": index} for index in range(len(artworks))],
         "cameras": [{"type": "perspective"}],
         "extensions": {
             "KHR_lights_punctual": {
-                "lights": [{"type": "spot"} for _ in range(8)]
-                + [{"type": "point"} for _ in range(2)]
+                "lights": [{"type": "spot"} for _ in artworks] + [{"type": "point"} for _ in rooms]
             }
         },
     }

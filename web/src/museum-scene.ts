@@ -14,7 +14,7 @@ import {
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 import { createArtworkLabel } from "./artwork-label";
-import { ARTWORK_IDS, type MuseumContent } from "./contracts";
+import type { MuseumContent } from "./contracts";
 import { validateCollisionBody, type ColliderKind, type CollisionBody } from "./collision";
 import type { RoutePassage } from "./route";
 
@@ -26,8 +26,8 @@ export type MuseumScene = {
   routeStops: ReadonlyMap<string, Vector3>;
   colliders: readonly CollisionBody[];
   roomFloors: ReadonlyMap<string, Box3>;
-  corridorFloor: Box3;
-  passage: RoutePassage;
+  corridorFloor: Box3 | null;
+  passage: RoutePassage | null;
   roomFillCount: number;
 };
 
@@ -97,18 +97,17 @@ export async function parseMuseumScene(
   });
 
   if (
-    paintings.size !== ARTWORK_IDS.length ||
-    !ARTWORK_IDS.every((id) => paintings.has(id)) ||
-    labelAnchors.size !== ARTWORK_IDS.length ||
-    !ARTWORK_IDS.every((id) => labelAnchors.has(id)) ||
+    paintings.size !== content.artworks.length ||
+    !content.artworks.every((artwork) => paintings.has(artwork.id)) ||
+    labelAnchors.size !== content.artworks.length ||
+    !content.artworks.every((artwork) => labelAnchors.has(artwork.id)) ||
     routeStops.size !== content.route.length ||
     !content.route.every(
       (stop) => routeStops.has(stop.artwork_id) && routeStopOrders.get(stop.artwork_id) === stop.order,
     ) ||
-    colliders.length !== 18 ||
-    roomFillNames.size !== 2 ||
-    !roomFillNames.has("fill_bodies-of-nature") ||
-    !roomFillNames.has("fill_desire-and-response") ||
+    colliders.length !== (content.rooms.length === 1 ? 5 : 18) ||
+    roomFillNames.size !== content.rooms.length ||
+    !content.rooms.every((room) => roomFillNames.has(`fill_${room.id}`)) ||
     previewCameras !== 0 ||
     visitorCameras.length !== 1
   ) {
@@ -150,7 +149,11 @@ export async function parseMuseumScene(
     labels.set(artwork.id, label);
   }
   scene.updateMatrixWorld(true);
-  if (corridorFloor === undefined || roomFloors.size !== 2) {
+  if (
+    roomFloors.size !== content.rooms.length ||
+    (content.rooms.length === 2 && corridorFloor === undefined) ||
+    (content.rooms.length === 1 && corridorFloor !== undefined)
+  ) {
     throw new Error("GLB_PASSAGE_CONTRACT_MISMATCH");
   }
   return {
@@ -161,8 +164,8 @@ export async function parseMuseumScene(
     routeStops,
     colliders,
     roomFloors,
-    corridorFloor: corridorFloor.clone(),
-    passage: derivePassage(corridorFloor, roomFloors),
+    corridorFloor: corridorFloor?.clone() ?? null,
+    passage: corridorFloor === undefined ? null : derivePassage(corridorFloor, roomFloors),
     roomFillCount: roomFillNames.size,
   };
 }

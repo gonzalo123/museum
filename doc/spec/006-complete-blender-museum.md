@@ -364,7 +364,7 @@ The entrypoint uses only Blender's standard Python, `bpy`, `mathutils` and share
 ### Suggested source structure
 
 ```text
-src/virtual_museum/blender/
+src/blender/
 ├── complete_models.py
 ├── complete_prepare.py
 ├── content.py

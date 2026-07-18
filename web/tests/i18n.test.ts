@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { museumContentSchema } from "../src/contracts";
+import { exhibitionLocalizationSchema, museumContentSchema } from "../src/contracts";
 import { copyFor, localizeContent, readLanguage, storeLanguage } from "../src/i18n";
-import { validContent } from "./fixtures";
+import { validContent, validLocalization } from "./fixtures";
 
 describe("visitor language", () => {
   beforeEach(() => localStorage.clear());
@@ -17,9 +17,10 @@ describe("visitor language", () => {
 
   it("localizes curatorial content without changing stable artwork identity", () => {
     const content = museumContentSchema.parse(validContent());
-    const english = localizeContent(content, "en");
-    expect(localizeContent(content, "es")).toBe(content);
-    expect(english.title).toBe("Nymphs: From the Observed Body to Collective Agency");
+    const overlay = exhibitionLocalizationSchema.parse(validLocalization());
+    const english = localizeContent(content, overlay);
+    expect(localizeContent(content, null)).toBe(content);
+    expect(english.title).toBe("Nymphs: Body, Landscape, and Desire");
     expect(english.artworks[0]?.id).toBe(content.artworks[0]?.id);
     expect(english.artworks[0]?.title).toBe("Arethusa");
     expect(english.artworks[0]?.styles).toEqual(["Romanticism"]);

@@ -1,8 +1,17 @@
-import { Raycaster, Vector2, Vector3, WebGLRenderer } from "three";
+import {
+  BufferGeometry,
+  Material,
+  Mesh,
+  Raycaster,
+  Texture,
+  Vector2,
+  Vector3,
+  WebGLRenderer,
+} from "three";
 
 import { ArtworkDialog } from "./artwork-dialog";
 import { loadMuseumAssets, type LoadPhase, type LoadedAssets } from "./asset-loader";
-import type { MuseumContent } from "./contracts";
+import type { MuseumContent, PublicExhibition } from "./contracts";
 import {
   copyFor,
   localizeContent,
@@ -36,6 +45,9 @@ export class MuseumApp {
   readonly #copy: UiCopy;
   readonly #ui: ViewerUI;
   readonly #artworkDialog: ArtworkDialog;
+  readonly #exhibition: PublicExhibition;
+  readonly #onBack: () => void;
+  readonly #abort = new AbortController();
   #phase: ViewerPhase = "loading";
   #assets: LoadedAssets | null = null;
   #museum: MuseumScene | null = null;
@@ -45,6 +57,7 @@ export class MuseumApp {
   #miniMap: MuseumMiniMap | null = null;
   #selection: ArtworkSelection | null = null;
   #lastSelectionId = "";
+  #disposed = false;
   #lastRoom = "";
   #roomTitles: Record<string, string> = {};
   #lastTime = performance.now();
@@ -54,7 +67,9 @@ export class MuseumApp {
   readonly #raycaster = new Raycaster();
   readonly #touchPointer = new Vector2(0, 0);
 
-  constructor(root: HTMLElement) {
+  constructor(root: HTMLElement, exhibition: PublicExhibition, onBack: () => void) {
+    this.#exhibition = exhibition;
+    this.#onBack = onBack;
     this.#language = readLanguage();
     this.#copy = copyFor(this.#language);
     document.documentElement.lang = this.#copy.locale;
@@ -73,8 +88,12 @@ export class MuseumApp {
 
   async start(): Promise<void> {
     try {
-      const loaded = await loadMuseumAssets((phase) => this.#setLoadPhase(phase));
-      this.#assets = { ...loaded, content: localizeContent(loaded.content, this.#language) };
+      const loaded = await loadMuseumAssets(
+        this.#exhibition,
+        (phase) => this.#setLoadPhase(phase),
+        this.#language,
+      );
+      this.#assets = { ...loaded, content: localizeContent(loaded.content, loaded.localization) };
       this.#populateContent(this.#assets.content);
       if (!supportsWebGL2()) {
         this.#ui.fatalRoute.hidden = false;
@@ -101,7 +120,10 @@ export class MuseumApp {
       this.#bindRuntime();
       this.#resize();
       this.#phase = "ready";
-      this.#ui.loadStatus.textContent = this.#copy.ready;
+      this.#ui.loadStatus.textContent = this.#copy.ready(
+        this.#assets.content.rooms.length,
+        this.#assets.content.artworks.length,
+      );
       this.#ui.enter.disabled = false;
       this.#openFragmentArtwork();
       this.#installDiagnostics();
@@ -112,6 +134,7 @@ export class MuseumApp {
   }
 
   #bindShell(): void {
+    this.#ui.backButtons.forEach((button) => button.addEventListener("click", () => this.#back()));
     this.#ui.languageSelectors.forEach((selector) => {
       selector.addEventListener("change", () => {
         const language = selector.value === "en" ? "en" : "es";
@@ -154,7 +177,9 @@ export class MuseumApp {
         history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
       }
     });
-    window.addEventListener("hashchange", () => this.#openFragmentArtwork());
+    window.addEventListener("hashchange", () => this.#openFragmentArtwork(), {
+      signal: this.#abort.signal,
+    });
   }
 
   #bindRuntime(): void {
@@ -173,16 +198,20 @@ export class MuseumApp {
       if (artworkId !== "") this.#navigateToArtwork(artworkId);
     });
     this.#ui.touchInteract.addEventListener("click", () => this.#openSelection(this.#ui.touchInteract));
-    document.addEventListener("keydown", (event) => this.#key(event, true));
-    document.addEventListener("keyup", (event) => this.#key(event, false));
+    document.addEventListener("keydown", (event) => this.#key(event, true), {
+      signal: this.#abort.signal,
+    });
+    document.addEventListener("keyup", (event) => this.#key(event, false), {
+      signal: this.#abort.signal,
+    });
     document.addEventListener("mousemove", (event) => {
       if (document.pointerLockElement === this.#ui.canvas) controller.look(event.movementX, event.movementY);
-    });
+    }, { signal: this.#abort.signal });
     document.addEventListener("pointerlockchange", () => {
       const locked = document.pointerLockElement === this.#ui.canvas;
       controller.setEnabled(locked || (this.#ui.isTouch && this.#phase === "entered"));
       if (!locked && this.#entered && !this.#ui.isTouch && !this.#overlayOpen()) this.#showPause();
-    });
+    }, { signal: this.#abort.signal });
     this.#ui.canvas.addEventListener("click", () => {
       if (document.pointerLockElement === this.#ui.canvas) this.#openSelection(this.#ui.canvas);
     });
@@ -193,7 +222,7 @@ export class MuseumApp {
       cancelAnimationFrame(this.#frame);
       this.#fail(new Error("WEBGL_CONTEXT_LOST"));
     });
-    window.addEventListener("resize", () => this.#resize());
+    window.addEventListener("resize", () => this.#resize(), { signal: this.#abort.signal });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) controller.setEnabled(false);
       else {
@@ -202,7 +231,7 @@ export class MuseumApp {
           controller.setEnabled(true);
         }
       }
-    });
+    }, { signal: this.#abort.signal });
     this.#bindTouch(controller);
   }
 
@@ -280,7 +309,7 @@ export class MuseumApp {
     }
     if (!pressed || event.repeat) return;
     if (event.code === "KeyE") this.#openSelection(this.#ui.canvas);
-    else if (/^Digit[1-8]$/u.test(event.code)) {
+    else if (/^Digit[1-9]$/u.test(event.code)) {
       event.preventDefault();
       const index = Number(event.code.slice(-1)) - 1;
       const artwork = this.#assets?.content.artworks[index];
@@ -442,6 +471,7 @@ export class MuseumApp {
   }
 
   #animate(time: number): void {
+    if (this.#disposed) return;
     if (this.#contextLost) return;
     const delta = Math.min((time - this.#lastTime) / 1000, 1 / 30);
     this.#lastTime = time;
@@ -456,6 +486,40 @@ export class MuseumApp {
       this.#renderer.render(this.#museum.scene, this.#museum.camera);
     }
     this.#frame = requestAnimationFrame((next) => this.#animate(next));
+  }
+
+  dispose(): void {
+    if (this.#disposed) return;
+    this.#disposed = true;
+    this.#abort.abort();
+    cancelAnimationFrame(this.#frame);
+    this.#controller?.setEnabled(false);
+    if (document.pointerLockElement === this.#ui.canvas) document.exitPointerLock();
+    for (const dialog of [this.#ui.routeDialog, this.#ui.helpDialog, this.#ui.artworkDialog]) {
+      if (dialog.open) dialog.close();
+    }
+    this.#museum?.scene.traverse((object) => {
+      if (!(object instanceof Mesh)) return;
+      const mesh = object as unknown as {
+        geometry: BufferGeometry;
+        material: Material | Material[];
+      };
+      mesh.geometry.dispose();
+      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      for (const material of materials) {
+        for (const value of Object.values(material as unknown as Record<string, unknown>)) {
+          if (value instanceof Texture) value.dispose();
+        }
+        material.dispose();
+      }
+    });
+    this.#renderer?.dispose();
+    if (import.meta.env.VITE_E2E === "1") Reflect.deleteProperty(window, "__MUSEUM_DIAGNOSTICS__");
+  }
+
+  #back(): void {
+    this.dispose();
+    this.#onBack();
   }
 
   #updateFrameState(): void {
@@ -608,6 +672,7 @@ export class MuseumApp {
         },
       }),
       writable: false,
+      configurable: true,
     });
   }
 }

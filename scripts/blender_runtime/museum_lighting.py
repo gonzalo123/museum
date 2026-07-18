@@ -59,10 +59,17 @@ def add_complete_spot(painting, room, collection):
 
 
 def add_visitor_spawn(spec, collection):
-    first = spec["paintings"][0]
-    room = spec["rooms"][0]
+    room = next(room for room in spec["rooms"] if room["id"] == spec["entrance_room_id"])
+    first = next(painting for painting in spec["paintings"] if painting["room_id"] == room["id"])
     target = wall_center(first, room, 0.04)
-    location = Vector((-3.0, -2.5, 1.65))
+    ox, oy, _ = room["origin"]
+    location = Vector(
+        (
+            ox - min(3.0, room["dimensions"]["width"] * 0.28),
+            oy - min(2.5, room["dimensions"]["depth"] * 0.28),
+            1.65,
+        )
+    )
     rotation = (target - location).to_track_quat("-Z", "Y").to_euler()
     spawn = bpy.data.objects.new("visitor_spawn", None)
     spawn.location = location

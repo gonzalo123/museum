@@ -1,7 +1,7 @@
 BLENDER_BIN ?= $(shell command -v blender 2>/dev/null || { test -x /Applications/Blender.app/Contents/MacOS/Blender && printf '%s' /Applications/Blender.app/Contents/MacOS/Blender; })
 MUSEUM_PLAN ?= output/plans/nymphs/revisions/museum-plan.v0002.json
 
-.PHONY: install import plan validate-plan curator-dry-run curator-integration blender-slice-dry-run blender-slice blender-integration museum-dry-run museum museum-integration web-install web-assets web-dev web-test web-build web-e2e web-check test lint typecheck check
+.PHONY: install import plan validate-plan curator-dry-run curator-integration blender-slice-dry-run blender-slice blender-integration exhibitions-validate exhibition-dry-run exhibition museum-dry-run museum museum-integration web-install web-assets web-dev web-test web-build web-e2e web-check test lint typecheck check
 
 install:
 	uv sync --dev
@@ -32,10 +32,19 @@ blender-integration:
 	RUN_BLENDER_INTEGRATION=1 BLENDER_BIN="$(BLENDER_BIN)" uv run pytest -m blender_integration
 
 museum-dry-run:
-	uv run museum build --plan "$(MUSEUM_PLAN)" --catalog output/catalog.json --dry-run
+	uv run museum exhibitions build --slug ninfas --catalog output/catalog.json --dry-run
 
 museum:
-	BLENDER_BIN="$(BLENDER_BIN)" uv run museum build --plan "$(MUSEUM_PLAN)" --catalog output/catalog.json
+	BLENDER_BIN="$(BLENDER_BIN)" uv run museum exhibitions build --slug ninfas --catalog output/catalog.json --replace
+
+exhibitions-validate:
+	uv run museum exhibitions validate --registry exhibitions/index.json --catalog output/catalog.json
+
+exhibition-dry-run:
+	uv run museum exhibitions build --slug ninfas --catalog output/catalog.json --dry-run
+
+exhibition:
+	BLENDER_BIN="$(BLENDER_BIN)" uv run museum exhibitions build --slug ninfas --catalog output/catalog.json --replace
 
 museum-integration:
 	RUN_MUSEUM_INTEGRATION=1 BLENDER_BIN="$(BLENDER_BIN)" uv run pytest -m museum_integration

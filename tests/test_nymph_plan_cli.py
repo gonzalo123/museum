@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum.catalog.json_io import write_json_atomic
-from virtual_museum.cli import main
-from virtual_museum.curator.nymphs import ARETUSA
+from catalog.json_io import write_json_atomic
+from cli import main
+from curator.nymphs import ARETUSA
 
 from .nymph_fixture import build_nymph_artwork, build_nymph_catalog
 

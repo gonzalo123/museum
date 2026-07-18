@@ -2,16 +2,16 @@
 
 from pathlib import Path
 
-from virtual_museum.curator.llm.errors import CurationError
-from virtual_museum.curator.llm.models import (
+from curator.llm.errors import CurationError
+from curator.llm.models import (
     CompletionRequest,
     CompletionResponse,
     TokenUsage,
 )
-from virtual_museum.curator.nymphs import NymphExhibitionCurator
-from virtual_museum.planning.models import MuseumPlan
-from virtual_museum.planning.revisions.serialization import canonical_json_bytes
-from virtual_museum.planning.revisions.service import initialize_history
+from curator.nymphs import NymphExhibitionCurator
+from planning.models import MuseumPlan
+from planning.revisions.serialization import canonical_json_bytes
+from planning.revisions.service import initialize_history
 
 from .nymph_fixture import build_nymph_catalog, build_nymph_request
 

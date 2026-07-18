@@ -4,9 +4,9 @@ from typing import Any
 
 import pytest
 
-from virtual_museum.catalog.models import Artwork, ArtworkImage, Catalog
-from virtual_museum.planning.models import MuseumPlan
-from virtual_museum.planning.validation import PlanValidator
+from catalog.models import Artwork, ArtworkImage, Catalog
+from planning.models import MuseumPlan
+from planning.validation import PlanValidator
 
 from .plan_fixture import (
     ARTWORK_A,

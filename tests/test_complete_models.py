@@ -5,12 +5,12 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from virtual_museum.blender.complete_models import (
+from blender.complete_models import (
     COMPLETE_ROUTE_IDS,
     CompleteMuseumBuildSpec,
     MuseumContent,
 )
-from virtual_museum.blender.complete_prepare import prepare_complete_museum
+from blender.complete_prepare import prepare_complete_museum
 
 from .blender_fixture import build_blender_slice_inputs
 
@@ -41,9 +41,8 @@ def test_complete_contracts_reject_unknown_fields_and_identity_drift(tmp_path: P
         CompleteMuseumBuildSpec.model_validate(payload | {"invented": True})
 
     drifted = prepared.build_spec.model_dump(mode="json")
-    drifted["paintings"][3]["focal_point"] = False
-    drifted["paintings"][3]["lighting"] = "standard"
-    with pytest.raises(ValidationError, match="each room must have exactly one focal"):
+    drifted["route"][3]["artwork_id"] = drifted["route"][2]["artwork_id"]
+    with pytest.raises(ValidationError, match="same unique ordered corpus"):
         CompleteMuseumBuildSpec.model_validate(drifted)
 
 

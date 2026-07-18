@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum.planning.revisions.errors import PlanRevisionError, revision_error
-from virtual_museum.planning.revisions.repository import load_history
-from virtual_museum.planning.revisions.serialization import canonical_json_bytes
-from virtual_museum.planning.revisions.service import (
+from planning.revisions.errors import PlanRevisionError, revision_error
+from planning.revisions.repository import load_history
+from planning.revisions.serialization import canonical_json_bytes
+from planning.revisions.service import (
     accept_revision,
     diff_revisions,
     initialize_history,
@@ -122,7 +122,7 @@ def test_injected_publication_failure_preserves_history(
         raise revision_error("REVISION_TRANSACTION_ERROR", "injected failure")
 
     monkeypatch.setattr(
-        "virtual_museum.planning.revisions.service.publish_staging",
+        "planning.revisions.service.publish_staging",
         fail_publish,
     )
     with pytest.raises(PlanRevisionError, match="injected failure"):

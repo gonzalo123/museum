@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum.blender.complete_models import COMPLETE_ROUTE_IDS
-from virtual_museum.blender.complete_prepare import prepare_complete_museum
+from blender.complete_models import COMPLETE_ROUTE_IDS
+from blender.complete_prepare import prepare_complete_museum
 
 
 @pytest.mark.repository_data

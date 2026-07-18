@@ -19,7 +19,7 @@ from blender_runtime.museum_theme import create_exhibition_themes
 def create_complete_scenography(spec, collections, connection_collection, materials, themes):
     """Create a cohesive gallery set without changing navigation colliders."""
     rooms = {room["id"]: room for room in spec["rooms"]}
-    connection = spec["connections"][0]
+    connection = spec["connections"][0] if spec["connections"] else None
     for room in spec["rooms"]:
         collection = collections[room["id"]]
         theme = themes[room["id"]]
@@ -40,31 +40,34 @@ def create_complete_scenography(spec, collections, connection_collection, materi
             materials,
         )
 
-    for room in spec["rooms"]:
-        _create_portal(
-            room,
-            connection,
-            collections[room["id"]],
-            materials[f"metal:{room['id']}"],
-        )
-    _create_corridor_ribs(spec, connection, connection_collection, materials)
-    _create_route_inlay(spec, connection_collection, materials["bronze"])
+    if connection is not None:
+        for room in spec["rooms"]:
+            _create_portal(
+                room,
+                connection,
+                collections[room["id"]],
+                materials[f"metal:{room['id']}"],
+            )
+        _create_corridor_ribs(spec, connection, connection_collection, materials)
+    route_collection = connection_collection or collections[spec["entrance_room_id"]]
+    _create_route_inlay(spec, route_collection, materials["bronze"])
 
 
 def expected_scenography_names(spec):
     themes = create_exhibition_themes(spec)
-    connection = spec["connections"][0]
+    connection = spec["connections"][0] if spec["connections"] else None
     names = {"VM_SET_route_inlay"}
     for room in spec["rooms"]:
         room_id = room["id"]
         names.add(f"VM_SET_floor_medallion_{room_id}")
-        names.update(
-            {
-                f"VM_SET_portal_{room_id}_left",
-                f"VM_SET_portal_{room_id}_right",
-                f"VM_SET_portal_{room_id}_top",
-            }
-        )
+        if connection is not None:
+            names.update(
+                {
+                    f"VM_SET_portal_{room_id}_left",
+                    f"VM_SET_portal_{room_id}_right",
+                    f"VM_SET_portal_{room_id}_top",
+                }
+            )
         names.update(
             f"VM_SET_baseboard_{name.removeprefix('VM_ARCH_')}"
             for name in _wall_names(room, connection)
@@ -79,14 +82,15 @@ def expected_scenography_names(spec):
     for painting in spec["paintings"]:
         artwork_id = painting["artwork_id"]
         names.update({f"VM_SET_backdrop_{artwork_id}", f"VM_SET_backdrop_accent_{artwork_id}"})
-    for index in range(1, 6):
-        names.update(
-            {
-                f"VM_SET_corridor_rib_{index:02d}_north",
-                f"VM_SET_corridor_rib_{index:02d}_south",
-                f"VM_SET_corridor_rib_{index:02d}_top",
-            }
-        )
+    if connection is not None:
+        for index in range(1, 6):
+            names.update(
+                {
+                    f"VM_SET_corridor_rib_{index:02d}_a",
+                    f"VM_SET_corridor_rib_{index:02d}_b",
+                    f"VM_SET_corridor_rib_{index:02d}_top",
+                }
+            )
     return names
 
 
@@ -178,30 +182,51 @@ def _create_ceiling_cove(room, collection, materials):
 
 def _create_portal(room, connection, collection, material):
     width = room["dimensions"]["width"]
+    depth = room["dimensions"]["depth"]
     ox, oy, _ = room["origin"]
     endpoint = (
         connection["from_endpoint"]
         if connection["from_endpoint"]["room_id"] == room["id"]
         else connection["to_endpoint"]
     )
-    east = endpoint["wall"] == "east"
-    inward = -1 if east else 1
-    x = ox + (width / 2 if east else -width / 2) + inward * 0.018
     half_door = connection["doorway_width"] / 2
     height = connection["doorway_height"]
-    for suffix, y in (("left", oy - half_door - 0.045), ("right", oy + half_door + 0.045)):
+    wall = endpoint["wall"]
+    tangent_length = depth if wall in {"east", "west"} else width
+    center = (endpoint["position"] - 0.5) * tangent_length
+    if wall in {"east", "west"}:
+        sign = 1 if wall == "east" else -1
+        surface = ox + sign * width / 2 - sign * 0.018
+        side_locations = (
+            ("left", (surface, oy + center - half_door - 0.045, height / 2)),
+            ("right", (surface, oy + center + half_door + 0.045, height / 2)),
+        )
+        side_dimensions = (0.036, 0.075, height)
+        top_location = (surface, oy + center, height + 0.045)
+        top_dimensions = (0.036, connection["doorway_width"] + 0.15, 0.075)
+    else:
+        sign = 1 if wall == "north" else -1
+        surface = oy + sign * depth / 2 - sign * 0.018
+        side_locations = (
+            ("left", (ox + center - half_door - 0.045, surface, height / 2)),
+            ("right", (ox + center + half_door + 0.045, surface, height / 2)),
+        )
+        side_dimensions = (0.075, 0.036, height)
+        top_location = (ox + center, surface, height + 0.045)
+        top_dimensions = (connection["doorway_width"] + 0.15, 0.036, 0.075)
+    for suffix, location in side_locations:
         _box(
             f"VM_SET_portal_{room['id']}_{suffix}",
-            (x, y, height / 2),
-            (0.036, 0.075, height),
+            location,
+            side_dimensions,
             collection,
             material,
             "portal",
         )
     _box(
         f"VM_SET_portal_{room['id']}_top",
-        (x, oy, height + 0.045),
-        (0.036, connection["doorway_width"] + 0.15, 0.075),
+        top_location,
+        top_dimensions,
         collection,
         material,
         "portal",
@@ -213,30 +238,48 @@ def _create_corridor_ribs(spec, connection, collection, materials):
     half_length = connection["corridor_length"] / 2 - WALL_THICKNESS - 0.05
     half_width = connection["doorway_width"] / 2
     height = connection["doorway_height"]
+    axis_x = connection["axis"] == "x"
     for index in range(1, 6):
-        x = ox - half_length + (index - 1) * (half_length * 2 / 4)
+        coordinate = (ox if axis_x else oy) - half_length + (index - 1) * (half_length * 2 / 4)
         if index == 2:
             material = materials[f"glow:{spec['rooms'][0]['id']}"]
         elif index == 4:
             material = materials[f"glow:{spec['rooms'][1]['id']}"]
         else:
             material = materials["bronze"]
-        for suffix, y in (
-            ("north", oy + half_width - 0.018),
-            ("south", oy - half_width + 0.018),
-        ):
+        sides = (
+            (
+                ("a", (coordinate, oy + half_width - 0.018, height / 2)),
+                ("b", (coordinate, oy - half_width + 0.018, height / 2)),
+            )
+            if axis_x
+            else (
+                ("a", (ox + half_width - 0.018, coordinate, height / 2)),
+                ("b", (ox - half_width + 0.018, coordinate, height / 2)),
+            )
+        )
+        side_dimensions = (0.035, 0.03, height) if axis_x else (0.03, 0.035, height)
+        for suffix, location in sides:
             _box(
                 f"VM_SET_corridor_rib_{index:02d}_{suffix}",
-                (x, y, height / 2),
-                (0.035, 0.03, height),
+                location,
+                side_dimensions,
                 collection,
                 material,
                 "corridor_rib",
             )
+        top_location = (
+            (coordinate, oy, height - 0.018) if axis_x else (ox, coordinate, height - 0.018)
+        )
+        top_dimensions = (
+            (0.035, connection["doorway_width"] - 0.04, 0.03)
+            if axis_x
+            else (connection["doorway_width"] - 0.04, 0.035, 0.03)
+        )
         _box(
             f"VM_SET_corridor_rib_{index:02d}_top",
-            (x, oy, height - 0.018),
-            (0.035, connection["doorway_width"] - 0.04, 0.03),
+            top_location,
+            top_dimensions,
             collection,
             material,
             "corridor_rib",
@@ -245,18 +288,19 @@ def _create_corridor_ribs(spec, connection, collection, materials):
 
 def _create_route_inlay(spec, collection, material):
     first = spec["rooms"][0]
-    second = spec["rooms"][1]
-    cox, coy, _ = spec["connections"][0]["corridor_origin"]
     fox, foy, _ = first["origin"]
-    sox, soy, _ = second["origin"]
-    points = [
-        (-3.0, -2.5, 0.012),
-        (fox, -1.5, 0.012),
-        (fox, foy, 0.012),
-        (cox, coy, 0.012),
-        (sox, soy, 0.012),
-        (sox + 3.0, soy, 0.012),
-    ]
+    if spec["connections"]:
+        second = spec["rooms"][1]
+        cox, coy, _ = spec["connections"][0]["corridor_origin"]
+        sox, soy, _ = second["origin"]
+        points = [
+            (fox - 2.0, foy - 1.0, 0.012),
+            (fox, foy, 0.012),
+            (cox, coy, 0.012),
+            (sox, soy, 0.012),
+        ]
+    else:
+        points = [(fox - 2.0, foy, 0.012), (fox, foy, 0.012), (fox + 2.0, foy, 0.012)]
     _curve_mesh(
         "VM_SET_route_inlay",
         points,
@@ -348,6 +392,8 @@ def _create_wave_canopy(room, collection, materials, theme):
 
 
 def _wall_names(room, connection):
+    if connection is None:
+        return [f"VM_ARCH_{room['id']}_wall_{wall}" for wall in ("north", "east", "south", "west")]
     endpoint = (
         connection["from_endpoint"]
         if connection["from_endpoint"]["room_id"] == room["id"]

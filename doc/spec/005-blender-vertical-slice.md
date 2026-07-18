@@ -16,7 +16,7 @@ One command produces a Blender source file, a GLB export, a PNG preview and a ma
 - Geometry intent, wall coordinates and preflight clearances are owned by [spec 003](003-museum-plan.md). This spec translates already-valid intent; it does not redefine curatorial layout.
 - Blender is intentionally a separate runtime. The application uses Python 3.13 and Pydantic; Blender bundles its own compatible Python and does not use the application's virtual environment.
 - Use Blender **4.5 or later**, with 4.5 LTS as the compatibility baseline and the locally available 5.2 LTS as the implementation acceptance runtime. LTS is chosen because the [installation manual](https://docs.blender.org/manual/en/4.5/getting_started/installing/index.html) documents it as a stable two-year line without feature or API changes. The `--background`, `--python` and `--` boundary follows Blender's [command-line manual](https://docs.blender.org/manual/en/4.5/advanced/command_line/arguments.html).
-- `bpy` is allowed only below `scripts/blender_runtime/` and in the Blender entrypoint. Nothing below `src/virtual_museum/` imports `bpy`.
+- `bpy` is allowed only below `scripts/blender_runtime/` and in the Blender entrypoint. Nothing below `src/` imports `bpy`.
 - The vertical slice deliberately extracts two works from a valid complete plan. It is not a second curatorial plan and does not modify `museum-plan.v1.json`.
 - Generated images remain local, ignored artifacts. This spec does not grant or document redistribution rights for the exported collection.
 
@@ -300,7 +300,7 @@ Absolute paths exist only in process arguments. Serialized contracts and reports
 ### Suggested source structure
 
 ```text
-src/virtual_museum/blender/
+src/blender/
 ├── __init__.py
 ├── models.py
 ├── prepare.py

@@ -5,12 +5,12 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum.blender.complete_models import COMPLETE_ROUTE_IDS
-from virtual_museum.blender.complete_prepare import (
+from blender.complete_models import COMPLETE_ROUTE_IDS
+from blender.complete_prepare import (
     prepare_complete_museum,
     stage_complete_museum,
 )
-from virtual_museum.blender.prepare import SlicePreparationError, sha256_file
+from blender.prepare import SlicePreparationError, sha256_file
 
 from .blender_fixture import build_blender_slice_inputs
 
@@ -59,13 +59,13 @@ def test_stage_is_deterministic_and_preserves_exact_plan_and_texture_bytes(tmp_p
     assert public_json.endswith("\n")
 
 
-def test_unaligned_connection_fails_complete_preflight(tmp_path: Path) -> None:
+def test_non_opposing_connection_fails_complete_preflight(tmp_path: Path) -> None:
     plan_path, catalog_path = build_blender_slice_inputs(tmp_path)
     payload = json.loads(plan_path.read_text(encoding="utf-8"))
-    payload["connections"][0]["from_endpoint"]["position"] = 0.4
+    payload["connections"][0]["to_endpoint"]["wall"] = "east"
     plan_path.write_text(json.dumps(payload), encoding="utf-8")
 
-    with pytest.raises(SlicePreparationError, match="aligned east-to-west"):
+    with pytest.raises(SlicePreparationError, match="opposite walls"):
         prepare_complete_museum(plan_path, catalog_path, source_base=tmp_path)
 
 

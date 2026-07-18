@@ -4,9 +4,9 @@ from collections.abc import Callable
 
 import pytest
 
-from virtual_museum.catalog.models import Artwork
-from virtual_museum.curator.interface import Curator
-from virtual_museum.curator.nymphs import (
+from catalog.models import Artwork
+from curator.interface import Curator
+from curator.nymphs import (
     ABDUCTED_NYMPH,
     ARETUSA,
     CANONICAL_REQUEST,
@@ -22,7 +22,7 @@ from virtual_museum.curator.nymphs import (
     NymphExhibitionCurator,
     NymphExhibitionError,
 )
-from virtual_museum.planning.validation import PlanValidator
+from planning.validation import PlanValidator
 
 from .nymph_fixture import (
     build_nymph_artwork,

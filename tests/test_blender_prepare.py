@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from virtual_museum.blender.prepare import (
+from blender.prepare import (
     SlicePreparationError,
     prepare_blender_slice,
     sha256_file,

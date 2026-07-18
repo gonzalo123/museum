@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum.cli import main
-from virtual_museum.planning.revisions.serialization import canonical_json_bytes
+from cli import main
+from planning.revisions.serialization import canonical_json_bytes
 
 from .revision_fixture import revised_plan, write_revision_inputs
 

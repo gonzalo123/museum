@@ -1,7 +1,7 @@
 """Builders for valid synthetic catalogs and MuseumPlan instances."""
 
-from virtual_museum.catalog.models import Artwork, ArtworkImage, Catalog, CatalogSource
-from virtual_museum.planning.models import (
+from catalog.models import Artwork, ArtworkImage, Catalog, CatalogSource
+from planning.models import (
     ArtworkPlacement,
     AtmosphereIntent,
     DoorwayEndpoint,

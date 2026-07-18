@@ -348,7 +348,7 @@ Exit codes:
 Suggested structure:
 
 ```text
-src/virtual_museum/planning/revisions/
+src/planning/revisions/
 ├── __init__.py
 ├── models.py
 ├── diff.py
@@ -495,7 +495,7 @@ None.
 
 Completed on 2026-07-17 with Python 3.13.11 and Blender 5.2.0 LTS.
 
-- `virtual_museum.planning.revisions` provides frozen strict Pydantic contracts, canonical UTF-8 serialization, stable semantic comparison and safe deterministic Markdown rendering without adding a runtime dependency.
+- `planning.revisions` provides frozen strict Pydantic contracts, canonical UTF-8 serialization, stable semantic comparison and safe deterministic Markdown rendering without adding a runtime dependency.
 - The repository verifies the canonical manifest self-hash, complete parent chain, exact file set, every artifact digest, every stored MuseumPlan, every regenerated adjacent JSON diff and every regenerated Markdown byte before returning trusted data or staging a write.
 - Initialization and append use an exclusive sibling lock, complete sibling staging and backup/rollback publication. Tests inject failures before publication and after backup, then assert byte-identical recovery and absence of lock, staging or backup residue.
 - The nested `museum revisions init/add/list/diff` CLI implements the documented output and stable expected-error boundary. Acceptance explicitly does not invoke or claim compatibility with the fixed Blender adapters.

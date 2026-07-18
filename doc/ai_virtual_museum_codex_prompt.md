@@ -126,7 +126,7 @@ ai-virtual-museum/
 │   │   └── nymphs.md
 │   └── museum-plan.example.json
 ├── src/
-│   └── virtual_museum/
+│   └── museum/
 │       ├── __init__.py
 │       ├── cli.py
 │       ├── config.py

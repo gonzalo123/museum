@@ -274,7 +274,7 @@ The report references the other three exact files. No extra file or nested direc
 Suggested structure:
 
 ```text
-src/virtual_museum/curator/llm/
+src/curator/llm/
 ├── __init__.py
 ├── models.py
 ├── provider.py
@@ -495,7 +495,7 @@ None.
 
 Implementation and live acceptance completed on 2026-07-17 with Python 3.13.11. The provider adapter uses AWS Bedrock directly, without LiteLLM.
 
-- `virtual_museum.curator.llm` contains strict completion/context/report contracts, deterministic context and prompt construction, the fixed-corpus policy, bounded repair orchestration, a lazy direct Bedrock Runtime adapter and an exhaustively verified transactional proposal repository.
+- `curator.llm` contains strict completion/context/report contracts, deterministic context and prompt construction, the fixed-corpus policy, bounded repair orchestration, a lazy direct Bedrock Runtime adapter and an exhaustively verified transactional proposal repository.
 - The CLI exposes local-only `museum curate --dry-run` and real proposal generation with bounded attempts, timeout and output tokens. Success presents the plan, Markdown diff and self-hashed report as explicitly unaccepted artifacts.
 - The real accepted `nymphs` history dry-run verifies revision `v0001`, plan SHA-256 `bde770e017fafc79f0962b02939a7963356bfdb42552be861ebd5b5f78e49688`, eight selected records and 30,684 canonical UTF-8 context bytes without importing `boto3`, writing or accessing the network.
 - The optional dependency resolves Boto3/Botocore 1.43.50. A rejected live request confirmed that Sonnet 5 does not currently accept Bedrock's structured-output field; the adapter therefore supplies the complete schema as a system instruction and retains strict local parse, policy, plan and geometry validation.

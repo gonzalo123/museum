@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum.catalog.repository import CatalogRepository
-from virtual_museum.curator.nymphs import ROUTE_ARTWORK_IDS
-from virtual_museum.planning.generate import generate_nymph_exhibition
-from virtual_museum.planning.models import MuseumPlan
-from virtual_museum.planning.validation import PlanValidator
+from catalog.repository import CatalogRepository
+from curator.nymphs import ROUTE_ARTWORK_IDS
+from planning.generate import generate_nymph_exhibition
+from planning.models import MuseumPlan
+from planning.validation import PlanValidator
 
 
 @pytest.mark.repository_data

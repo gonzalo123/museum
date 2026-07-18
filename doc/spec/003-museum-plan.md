@@ -323,7 +323,7 @@ Keep `planning/models.py` independent from catalog repository implementation whe
 Suggested structure:
 
 ```text
-src/virtual_museum/planning/
+src/planning/
 ├── __init__.py
 ├── models.py
 └── validation.py

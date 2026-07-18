@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from virtual_museum.planning.models import MuseumPlan
-from virtual_museum.planning.revisions.serialization import canonical_json_bytes
+from planning.models import MuseumPlan
+from planning.revisions.serialization import canonical_json_bytes
 
 from .plan_fixture import build_catalog, build_two_room_plan
 

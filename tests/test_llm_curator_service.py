@@ -5,19 +5,19 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum.catalog.models import Catalog
-from virtual_museum.curator.llm.errors import CurationError, curation_error
-from virtual_museum.curator.llm.models import (
+from catalog.models import Catalog
+from curator.llm.errors import CurationError, curation_error
+from curator.llm.models import (
     CompletionRequest,
     CompletionResponse,
     TokenUsage,
 )
-from virtual_museum.curator.llm.repository import verify_proposal
-from virtual_museum.curator.llm.service import (
+from curator.llm.repository import verify_proposal
+from curator.llm.service import (
     curate_nymph_revision,
     prepare_nymph_revision,
 )
-from virtual_museum.planning.revisions.service import accept_revision
+from planning.revisions.service import accept_revision
 
 from .llm_fixture import (
     INSTRUCTION,
@@ -51,7 +51,7 @@ def test_dry_run_is_local_and_happy_path_publishes_verified_proposal(tmp_path: P
     )
 
     assert dry_run.candidate_version == 2
-    assert dry_run.requested_model is None
+    assert dry_run.requested_model == "eu.anthropic.claude-sonnet-5"
     assert result.plan.plan_version == 2
     assert result.report.report_sha256 != "0" * 64
     assert {path.name for path in output.iterdir()} == {

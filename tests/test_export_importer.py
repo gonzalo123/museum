@@ -6,9 +6,9 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from virtual_museum.catalog.export_importer import import_notion_export
-from virtual_museum.catalog.models import Catalog
-from virtual_museum.catalog.repository import CatalogRepository
+from catalog.export_importer import import_notion_export
+from catalog.models import Catalog
+from catalog.repository import CatalogRepository
 
 from .catalog_fixture import ARETUSA_ID, GROUP_ID, SECOND_ARETUSA_ID, build_synthetic_export
 

@@ -11,10 +11,10 @@ from typing import Any, cast
 import pytest
 from PIL import Image
 
-from virtual_museum.blender.artifacts import directory_manifest
-from virtual_museum.blender.complete_models import COMPLETE_ROUTE_IDS
-from virtual_museum.blender.complete_pipeline import build_complete_museum
-from virtual_museum.blender.prepare import sha256_file
+from blender.artifacts import directory_manifest
+from blender.complete_models import COMPLETE_ROUTE_IDS
+from blender.complete_pipeline import build_complete_museum
+from blender.prepare import sha256_file
 
 
 @pytest.mark.museum_integration

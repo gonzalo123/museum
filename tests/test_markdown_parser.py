@@ -2,7 +2,7 @@
 
 import pytest
 
-from virtual_museum.catalog.markdown_parser import MarkdownPageError, parse_markdown_page
+from catalog.markdown_parser import MarkdownPageError, parse_markdown_page
 
 
 def test_parser_extracts_metadata_review_and_balanced_parenthesis_image() -> None:

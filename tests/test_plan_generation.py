@@ -5,9 +5,9 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from virtual_museum.curator.nymphs import ARETUSA, CANONICAL_REQUEST, NymphExhibitionError
-from virtual_museum.planning.generate import generate_nymph_exhibition
-from virtual_museum.planning.models import MuseumPlan
+from curator.nymphs import ARETUSA, CANONICAL_REQUEST, NymphExhibitionError
+from planning.generate import generate_nymph_exhibition
+from planning.models import MuseumPlan
 
 from .nymph_fixture import build_nymph_artwork, build_nymph_catalog
 

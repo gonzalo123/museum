@@ -1,12 +1,14 @@
 """Bedrock adapter tests without importing or contacting boto3."""
 
 import json
+from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
-from virtual_museum.curator.llm.bedrock_provider import BedrockCompletionProvider
-from virtual_museum.curator.llm.errors import CurationError
-from virtual_museum.curator.llm.models import CompletionMessage, CompletionRequest
+from curator.llm.bedrock_provider import BedrockCompletionProvider
+from curator.llm.errors import CurationError
+from curator.llm.models import CompletionMessage, CompletionRequest
 
 
 def _request() -> CompletionRequest:
@@ -73,3 +75,42 @@ def test_bedrock_adapter_reports_missing_optional_dependency(
     monkeypatch.setattr("importlib.import_module", missing)
     with pytest.raises(CurationError, match="CURATION_PROVIDER_UNAVAILABLE"):
         BedrockCompletionProvider().complete(_request())
+
+
+def test_bedrock_client_uses_central_aws_defaults(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    captured: dict[str, object] = {}
+
+    class Session:
+        def __init__(self, *, profile_name: str) -> None:
+            captured["profile_name"] = profile_name
+
+        def client(self, service: str, **kwargs: object) -> object:
+            captured["service"] = service
+            captured.update(kwargs)
+            return object()
+
+    boto3 = SimpleNamespace(Session=Session)
+
+    class ConfigModule:
+        @staticmethod
+        def Config(**kwargs: object) -> object:
+            captured["config"] = kwargs
+            return kwargs
+
+    def import_module(name: str) -> object:
+        return boto3 if name == "boto3" else ConfigModule
+
+    monkeypatch.delenv("AWS_PROFILE", raising=False)
+    monkeypatch.delenv("AWS_REGION", raising=False)
+    monkeypatch.delenv("AWS_DEFAULT_REGION", raising=False)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("curator.llm.bedrock_provider.importlib.import_module", import_module)
+
+    BedrockCompletionProvider()._build_client(120)
+
+    assert captured["profile_name"] == "sandbox"
+    assert captured["region_name"] == "eu-central-1"
+    assert captured["service"] == "bedrock-runtime"

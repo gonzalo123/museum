@@ -10,9 +10,9 @@ from typing import Any, cast
 
 import pytest
 
-from virtual_museum.blender.artifacts import directory_manifest
-from virtual_museum.blender.pipeline import build_blender_slice
-from virtual_museum.blender.prepare import sha256_file
+from blender.artifacts import directory_manifest
+from blender.pipeline import build_blender_slice
+from blender.prepare import sha256_file
 
 
 @pytest.mark.blender_integration

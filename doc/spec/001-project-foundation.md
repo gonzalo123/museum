@@ -16,13 +16,13 @@ This spec creates infrastructure only. It must not parse the collection, import 
 - The application runtime and Blender runtime are separate processes. Blender uses its embedded Python and will later consume validated JSON files.
 - Source data under `db/` is read-only.
 - Generated artifacts belong under `output/` and are not source files.
-- The complete architectural direction remains in the [project prompt](../ai_virtual_museum_codex_prompt.md).
+- The complete architectural direction remains in the [project prompt](../ai_museum_codex_prompt.md).
 
 ## Functional requirements
 
 - `FR-001`: Manage the Python project and lock file with `uv`.
 - `FR-002`: Require Python 3.13 for the application runtime.
-- `FR-003`: Use a `src/virtual_museum/` package layout.
+- `FR-003`: Use a `src/` package layout.
 - `FR-004`: Publish a `museum` console entry point from `pyproject.toml`.
 - `FR-005`: `museum --help` exits successfully and describes the application.
 - `FR-006`: `museum --version` prints the package version and exits successfully.
@@ -45,7 +45,7 @@ museum/
 ├── Makefile
 ├── .gitignore
 ├── src/
-│   └── virtual_museum/
+│   └── museum/
 │       ├── __init__.py
 │       ├── __main__.py
 │       └── cli.py
@@ -124,7 +124,7 @@ make check
 - Invoke the CLI parser with `--help` and assert successful termination.
 - Invoke `--version` and compare its output with the package version.
 - Invoke an unknown command or option and assert a usage failure.
-- Import `virtual_museum` in a fresh interpreter to detect packaging errors.
+- Import `museum` in a fresh interpreter to detect packaging errors.
 
 ## Out of scope
 

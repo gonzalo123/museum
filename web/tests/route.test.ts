@@ -1,9 +1,9 @@
 import { Vector3 } from "three";
 import { describe, expect, it } from "vitest";
 
-import { ARTWORK_IDS, museumContentSchema } from "../src/contracts";
+import { museumContentSchema } from "../src/contracts";
 import { RouteManager } from "../src/route";
-import { validContent } from "./fixtures";
+import { TEST_ARTWORK_IDS, validContent } from "./fixtures";
 
 const passage = {
   axis: "x" as const,
@@ -15,7 +15,9 @@ const passage = {
 };
 
 function manager(): RouteManager {
-  const positions = new Map(ARTWORK_IDS.map((id, index) => [id, new Vector3(index, 0, 0)]));
+  const positions = new Map<string, Vector3>(
+    TEST_ARTWORK_IDS.map((id, index) => [id, new Vector3(index, 0, 0)]),
+  );
   return new RouteManager(museumContentSchema.parse(validContent()), positions, passage);
 }
 
@@ -30,7 +32,7 @@ describe("curatorial route", () => {
 
   it("advances after visiting the active work and completes at Las Oceánides", () => {
     const route = manager();
-    ARTWORK_IDS.forEach((id, index) => {
+    TEST_ARTWORK_IDS.forEach((id, index) => {
       route.setActive(index + 1);
       route.visit(id);
     });

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-PoC de un museo virtual comisariado por IA: un pipeline Python determinista transforma un export de Notion en un `MuseumPlan` declarativo, un curador LLM (Bedrock/Claude Sonnet 5) propone revisiones de ese plan, Blender construye la geometría 3D determinista a partir del plan aceptado, y un visor Three.js/TypeScript estático sirve la experiencia al navegador. El PoC está completo (specs 001–009 en `doc/spec/`); la integración en vivo con Notion (spec 010) está deliberadamente excluida.
+PoC de un museo virtual comisariado por IA: un pipeline Python determinista transforma un export de Notion en planes `MuseumPlan`, Bedrock investiga y propone exposiciones o revisiones, Blender construye geometría 3D determinista, y un visor Three.js/TypeScript estático permite elegir y visitar múltiples exposiciones. El PoC está completo (specs 001–009, 011 y 012 en `doc/spec/`); la integración en vivo con Notion (spec 010) está deliberadamente excluida.
 
 ## Comandos
 
@@ -26,7 +26,7 @@ Marcadores de pytest que requieren binarios/red externos y están excluidos de l
 
 ```bash
 npm --prefix web ci                # instalar
-npm --prefix web run assets        # sincroniza output/generated/ -> web/public/generated/
+npm --prefix web run assets        # publica bundles verificados -> web/public/generated/exhibitions/
 npm --prefix web run dev           # dev server (requiere assets sincronizados)
 npm --prefix web run test          # vitest
 npm --prefix web run check         # lint + typecheck + test
@@ -43,26 +43,31 @@ uv run museum plan --catalog output/catalog.json            # -> output/museum-p
 uv run museum validate-plan --catalog ... --plan ...
 uv run museum revisions init|add|list|diff --history output/plans/nymphs ...
 uv run museum curate --history ... --catalog ... --instruction "..." [--dry-run]
+uv run museum exhibitions discover --theme "..." [--dry-run]
+uv run museum exhibitions refine --proposal ... --instruction "..."
+uv run museum exhibitions accept --proposal ...
+uv run museum exhibitions validate|build|build-all|publish ...
 uv run museum build-slice --plan ... --catalog ... [--dry-run]   # una sala, requiere Blender salvo --dry-run
-uv run museum build --plan ... --catalog ... [--dry-run]        # museo completo, requiere Blender salvo --dry-run
+uv run museum build --plan ... --catalog ... [--dry-run]        # alias de compatibilidad
 ```
 
-Blender se localiza vía `BLENDER_BIN` (o la ruta estándar de macOS). El curador LLM real requiere `uv sync --extra llm` y `AWS_PROFILE`/`AWS_REGION`/`MUSEUM_LLM_MODEL` (ver `.env.example`); nunca se cargan automáticamente desde `.env`. Dry-run y checks ordinarios no requieren Blender, Node, LLM ni credenciales de Notion.
+Blender se localiza vía `BLENDER_BIN` (o `PATH`). El curador LLM real requiere `uv sync --extra llm`; `src/settings.py` aporta por defecto el perfil `sandbox`, `eu-central-1` y Claude Sonnet 5. Las opciones de `.env.example` se cargan automáticamente desde `.env`, con precedencia CLI > entorno > `.env` > defaults. Las credenciales permanecen en el perfil AWS. Dry-run y checks ordinarios no requieren Blender, Node, LLM ni credenciales de Notion.
 
 ## Arquitectura
 
-Flujo de datos de extremo a extremo, cada etapa consume la salida validada de la anterior y todas viven en `src/virtual_museum/`:
+Flujo de datos de extremo a extremo, cada etapa consume la salida validada de la anterior y todas viven en `src/`:
 
 1. **`catalog/`** — importa el export de Notion en `db/` (solo lectura) y produce un `catalog.json` normalizado + `import-report.json` de calidad de datos (`export_importer.py`, `markdown_parser.py`, `image_analysis.py`, `repository.py`, modelos Pydantic en `models.py`).
 2. **`planning/`** — define el contrato `MuseumPlan` (Pydantic, `models.py`), genera el plan determinista de la exhibición fija "Ninfas" (`generate.py`) y valida planes contra el catálogo (`validation.py`). `planning/revisions/` implementa un historial lineal inmutable de revisiones aceptadas con integridad verificada en cada operación (`repository.py`, `service.py`) y diffs semánticos JSON/Markdown (`diff.py`, `markdown.py`).
-3. **`curator/`** — `nymphs.py` fija la política determinista del corpus de ocho obras (qué se puede/no puede cambiar). `curator/llm/` es el curador con LLM: construye contexto acotado (`context.py`) y prompt (`prompt.py`), llama al proveedor a través de una interfaz neutral (`provider.py`, implementación en `bedrock_provider.py`), valida JSON estricto + política + cambio semántico sustantivo con hasta tres reintentos de reparación (`service.py`), y persiste candidatos no aceptados bajo `output/proposals/`. Nunca escribe en el historial de revisiones ni invoca Blender.
-4. **`blender/`** — dos verticales independientes: la "slice" de una sala (`pipeline.py`, `prepare.py`, `artifacts.py`, `models.py`) y el museo completo de dos salas (`complete_pipeline.py`, `complete_prepare.py`, `complete_artifacts.py`, `complete_models.py`). `command.py` invoca el binario externo `blender` en modo background; todo es determinista dado el mismo `MuseumPlan` + catálogo. Publica `.blend`, GLB, texturas, previews y reportes de build bajo `output/blender-slice/` u `output/generated/`.
-5. **`cli.py`** — un único entrypoint (`museum`, ver `pyproject.toml` → `project.scripts`) con subcomandos vía `argparse` (`import`, `plan`, `validate-plan`, `curate`, `revisions {init,add,list,diff}`, `build-slice`, `build`). Cada subcomando es una fachada delgada sobre las capas anteriores.
+3. **`curator/`** — `nymphs.py` fija la política determinista del corpus de ocho obras. `curator/llm/` revisa ese plan mediante una interfaz neutral con Bedrock. `curator/discovery/` investiga el catálogo completo, produce alternativas inmutables, las refina y materializa únicamente la aceptada como historial inicial y definición `draft`. Ningún flujo de propuesta invoca Blender.
+4. **`blender/`** — dos verticales independientes: la "slice" de una sala (`pipeline.py`, `prepare.py`, `artifacts.py`, `models.py`) y el constructor genérico (`complete_pipeline.py`, `complete_prepare.py`, `complete_artifacts.py`, `complete_models.py`). `command.py` invoca `blender` en background; todo es determinista dado el mismo `MuseumPlan` + catálogo. La slice vive en `output/blender-slice/`; los bundles canónicos viven en `output/exhibitions/<slug>/`. `output/generated/` pertenece solo al alias histórico `museum build` y es regenerable.
+5. **`exhibitions/`** — valida el registro editorial, construye bundles aislados y publica transaccionalmente únicamente las definiciones `published` en el árbol estático del navegador.
+6. **`settings.py` + `cli.py`** — configuración tipada y centralizada, más un único entrypoint (`museum`, ver `pyproject.toml` → `project.scripts`) con subcomandos vía `argparse`, incluido el grupo `exhibitions {discover,refine,accept,validate,build,build-all,publish}`. Cada subcomando es una fachada delgada sobre las capas anteriores.
 
-**Frontera de confianza del LLM**: el proveedor remoto solo recibe el `MuseumPlan` actual completo, la instrucción del usuario, y campos limitados de las ocho obras seleccionadas (id, título, autor, siglo, estilos, deidades, mortales, museo, aspect ratio, review). Nunca recibe imágenes, rutas de archivo, diagnósticos de importación, otros registros del catálogo ni nada de `db/`.
+**Frontera de confianza del LLM**: la revisión de Ninfas recibe el plan actual, la instrucción y campos limitados de sus ocho obras. El descubrimiento recibe primero un índice textual compacto de las obras elegibles y después fichas textuales detalladas solo del conjunto candidato acotado. Ningún flujo envía imágenes, rutas, diagnósticos de importación ni archivos de `db/`.
 
 **Frontend** (`web/`, TypeScript + Three.js + Vite):
-- `scripts/sync-assets.ts` (`npm run assets`) copia `output/generated/` → `web/public/generated/`; es el único puente entre el pipeline Python y el visor — sin este paso el visor no tiene qué renderizar.
+- `npm run assets` ejecuta `museum exhibitions publish`, verifica todos los bundles publicados y reemplaza transaccionalmente `web/public/generated/exhibitions/` junto con su registro estático.
 - `museum-scene.ts` monta la escena Three.js; `navigation.ts`/`collision.ts` gestionan movimiento y choques; `interaction.ts` gestiona inspección de obras; `route.ts`/`minimap.ts` la navegación guiada entre salas.
 - `contracts.ts` valida (con `zod`) los artefactos generados (report, content, hashes de GLB) antes de habilitar la entrada al visor — es la contraparte en frontend de los modelos Pydantic del backend.
 - `review-markdown.ts` renderiza las reviews (Markdown → HTML sanitizado con `dompurify`) mostradas en el diálogo de obra (`artwork-dialog.ts`).

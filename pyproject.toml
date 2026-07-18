@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "virtual-museum"
 version = "0.1.0"
 description = "AI-curated virtual museum proof of concept"
-readme = "README.md"
+readme = "MAN.md"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "markdown-it-py>=4.0.0,<5",
@@ -20,7 +20,7 @@ llm = [
 ]
 
 [project.scripts]
-museum = "virtual_museum.cli:main"
+museum = "museum:main"
 
 [dependency-groups]
 dev = [
@@ -30,7 +30,17 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/virtual_museum"]
+only-include = [
+    "src/museum.py",
+    "src/cli.py",
+    "src/settings.py",
+    "src/blender",
+    "src/catalog",
+    "src/curator",
+    "src/exhibitions",
+    "src/planning",
+]
+sources = ["src"]
 
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers -ra"

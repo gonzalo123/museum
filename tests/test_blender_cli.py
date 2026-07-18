@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum.cli import main
+from cli import main
 
 from .blender_fixture import build_blender_slice_inputs
 

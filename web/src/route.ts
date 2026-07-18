@@ -28,14 +28,14 @@ export type RouteTarget = {
 export class RouteManager {
   readonly targets: readonly RouteTarget[];
   readonly visited = new Set<string>();
-  readonly #passage: RoutePassage;
+  readonly #passage: RoutePassage | null;
   #activeOrder = 1;
   #completed = false;
 
   constructor(
     content: MuseumContent,
     positions: ReadonlyMap<string, Vector3>,
-    passage: RoutePassage,
+    passage: RoutePassage | null,
   ) {
     this.#passage = passage;
     this.targets = content.route.map((stop, index) => {
@@ -111,6 +111,7 @@ export class RouteManager {
   #guidanceWaypoints(visitor: Vector3): Vector3[] {
     const passage = this.#passage;
     const target = this.active.position.clone();
+    if (passage === null) return [target];
     const targetOnMaxSide = this.active.roomId === passage.maxRoomId;
     const targetOnMinSide = this.active.roomId === passage.minRoomId;
     if (!targetOnMaxSide && !targetOnMinSide) return [target];

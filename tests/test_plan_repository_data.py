@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum.catalog.repository import CatalogRepository
-from virtual_museum.planning.models import (
+from catalog.repository import CatalogRepository
+from planning.models import (
     ArtworkPlacement,
     AtmosphereIntent,
     DoorwayEndpoint,
@@ -16,7 +16,7 @@ from virtual_museum.planning.models import (
     RoomPlan,
     RouteStop,
 )
-from virtual_museum.planning.validation import PlanValidator
+from planning.validation import PlanValidator
 
 ARETUSA = "242071c1640a803bba34c7829e4cb2d7"
 DRYAD = "53be594f9baa45aeaed520524097bcd4"

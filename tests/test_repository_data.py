@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum.catalog.export_importer import import_notion_export
-from virtual_museum.catalog.repository import CatalogRepository
+from catalog.export_importer import import_notion_export
+from catalog.repository import CatalogRepository
 
 NYMPH_IDS = {
     "242071c1640a803bba34c7829e4cb2d7",

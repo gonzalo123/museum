@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from virtual_museum.planning.models import ExhibitionRequest, MuseumPlan, RoomDimensions
+from planning.models import ExhibitionRequest, MuseumPlan, RoomDimensions
 
 from .plan_fixture import ARTWORK_A, ARTWORK_B, build_one_room_plan, build_two_room_plan
 

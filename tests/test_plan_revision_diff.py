@@ -1,8 +1,8 @@
 """Pure semantic JSON and Markdown plan diff tests."""
 
-from virtual_museum.planning.models import MuseumPlan
-from virtual_museum.planning.revisions.diff import create_plan_diff
-from virtual_museum.planning.revisions.markdown import render_plan_diff_markdown
+from planning.models import MuseumPlan
+from planning.revisions.diff import create_plan_diff
+from planning.revisions.markdown import render_plan_diff_markdown
 
 from .plan_fixture import build_two_room_plan
 from .revision_fixture import metadata_only_revision, revised_plan

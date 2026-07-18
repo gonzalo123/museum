@@ -45,12 +45,16 @@ def build_complete_scene(spec, build_spec_path):
             materials["frame"],
         )
         add_complete_spot(painting, room, collection)
-    add_visitor_spawn(spec, collections[spec["rooms"][0]["id"]])
+    add_visitor_spawn(spec, collections[spec["entrance_room_id"]])
     bpy.context.view_layer.update()
 
 
 def _validate_shape(spec):
-    if spec.get("schema_version") != "1.0" or spec.get("build_kind") != "complete_nymph_museum":
+    if spec.get("schema_version") != "2.0" or spec.get("build_kind") != "complete_museum":
         raise ValueError("Unsupported complete museum build spec.")
-    if len(spec.get("rooms", [])) != 2 or len(spec.get("paintings", [])) != 8:
-        raise ValueError("Complete museum requires two rooms and eight paintings.")
+    room_count = len(spec.get("rooms", []))
+    painting_count = len(spec.get("paintings", []))
+    if room_count not in {1, 2} or not 1 <= painting_count <= 24:
+        raise ValueError("Complete museum requires one or two rooms and 1 through 24 paintings.")
+    if len(spec.get("connections", [])) != room_count - 1:
+        raise ValueError("Complete museum connection count does not match its rooms.")

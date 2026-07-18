@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum.blender.prepare import prepare_blender_slice, sha256_file
+from blender.prepare import prepare_blender_slice, sha256_file
 
 
 @pytest.mark.repository_data

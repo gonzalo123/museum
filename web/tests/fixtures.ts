@@ -1,4 +1,16 @@
-import { ARTWORK_IDS, EXHIBITION_THESIS, EXHIBITION_TITLE } from "../src/contracts";
+export const TEST_ARTWORK_IDS = [
+  "242071c1640a803bba34c7829e4cb2d7",
+  "53be594f9baa45aeaed520524097bcd4",
+  "34c071c1640a8075ae37fb25cf8e6c73",
+  "24a071c1640a809cbd72ef7b265147af",
+  "f6a1f95c4a144aa893febcc1f365ef4f",
+  "15b071c1640a80babb88e94d9622e2fc",
+  "2eb071c1640a80b1acfcca4b11bd756b",
+  "314071c1640a802e8db1eea183048bdc",
+] as const;
+
+const EXHIBITION_TITLE = "Ninfas: cuerpo, paisaje y deseo";
+const EXHIBITION_THESIS = "Una lectura curatorial completa y sintética.";
 
 const TITLES = [
   "Aretusa",
@@ -12,14 +24,15 @@ const TITLES = [
 ];
 
 export function validContent(): Record<string, unknown> {
-  const route = ARTWORK_IDS.map((id, index) => ({
+  const route = TEST_ARTWORK_IDS.map((id, index) => ({
     order: index + 1,
     room_id: index < 4 ? "bodies-of-nature" : "desire-and-response",
     artwork_id: id,
     object_name: `artwork_${id}`,
   }));
   return {
-    schema_version: "1.0",
+    schema_version: "2.0",
+    exhibition_slug: "ninfas",
     plan_version: 1,
     title: EXHIBITION_TITLE,
     thesis: EXHIBITION_THESIS,
@@ -30,7 +43,7 @@ export function validContent(): Record<string, unknown> {
     ],
     connection_id: "nature-to-desire",
     route,
-    artworks: ARTWORK_IDS.map((id, index) => ({
+    artworks: TEST_ARTWORK_IDS.map((id, index) => ({
       id,
       object_name: `artwork_${id}`,
       route_order: index + 1,
@@ -65,12 +78,13 @@ export function validReport(sceneHash = "a".repeat(64), contentHash = "b".repeat
     "preview-final.png",
   ];
   return {
-    schema_version: "1.0",
+    schema_version: "2.0",
+    exhibition_slug: "ninfas",
     status: "success",
     blender_version: "5.2.0",
     room_count: 2,
     connection_count: 1,
-    artwork_ids: [...ARTWORK_IDS],
+    artwork_ids: [...TEST_ARTWORK_IDS],
     object_counts: {
       room_collections: 2,
       room_floors: 2,
@@ -102,11 +116,41 @@ export function validReport(sceneHash = "a".repeat(64), contentHash = "b".repeat
 export function validManifest() {
   return {
     schema_version: "1.0",
-    build_kind: "complete_nymph_museum",
+    exhibition_slug: "ninfas",
+    plan_version: 1,
+    title: EXHIBITION_TITLE,
+    thesis: EXHIBITION_THESIS,
+    room_ids: ["bodies-of-nature", "desire-and-response"],
     scene: { path: "museum.glb", size: 1, sha256: "a".repeat(64) },
     content: { path: "museum-content.json", size: 1, sha256: "b".repeat(64) },
     report: { path: "complete-build-report.json", size: 1, sha256: "c".repeat(64) },
-    artwork_ids: [...ARTWORK_IDS],
+    cover: { path: "cover.png", size: 1, sha256: "d".repeat(64) },
+    localizations: {},
+    artwork_ids: [...TEST_ARTWORK_IDS],
     semantic_scene_sha256: "f".repeat(64),
+  };
+}
+
+export function validLocalization() {
+  return {
+    schema_version: "1.0",
+    exhibition_slug: "ninfas",
+    language: "en",
+    title: "Nymphs: Body, Landscape, and Desire",
+    thesis: "A complete translated curatorial reading.",
+    rooms: [
+      { id: "bodies-of-nature", title: "Bodies of nature" },
+      { id: "desire-and-response", title: "Desire and response" },
+    ],
+    artworks: TEST_ARTWORK_IDS.map((id, index) => ({
+      id,
+      title: index === 0 ? "Arethusa" : `Artwork ${index + 1}`,
+      author: `Author ${index + 1}`,
+      styles: ["Romanticism"],
+      deities: ["Nymph"],
+      mortals: [],
+      museum: null,
+      review_markdown: `Complete translated review ${index + 1} about a water nymph.`,
+    })),
   };
 }

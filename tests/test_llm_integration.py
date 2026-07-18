@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from virtual_museum.curator.llm.service import curate_nymph_revision
-from virtual_museum.planning.revisions.repository import load_history
+from curator.llm.service import curate_nymph_revision
+from planning.revisions.repository import load_history
 
 
 @pytest.mark.llm_integration

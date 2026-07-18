@@ -31,7 +31,7 @@ export class MuseumMiniMap {
     this.#onNavigate = onNavigate;
     this.#bounds = new Box3().makeEmpty();
     for (const room of museum.roomFloors.values()) this.#bounds.union(room);
-    this.#bounds.union(museum.corridorFloor);
+    if (museum.corridorFloor !== null) this.#bounds.union(museum.corridorFloor);
     canvas.addEventListener("click", (event) => this.#click(event));
   }
 
@@ -44,7 +44,9 @@ export class MuseumMiniMap {
     for (const [roomId, bounds] of this.#museum.roomFloors) {
       this.#drawFloor(bounds, roomId === this.#content.entrance_room_id ? "#323b39" : "#2b3332");
     }
-    this.#drawFloor(this.#museum.corridorFloor, "#3b3a32");
+    if (this.#museum.corridorFloor !== null) {
+      this.#drawFloor(this.#museum.corridorFloor, "#3b3a32");
+    }
 
     this.#points = [];
     for (const artwork of this.#content.artworks) {

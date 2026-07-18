@@ -18,11 +18,16 @@ def export_complete_artifacts(spec, build_spec_path, output):
     bpy.ops.wm.save_as_mainfile(filepath=str(blend_path), check_existing=False)
 
     visitor_camera = bpy.data.objects["camera_visitor_spawn"]
-    previews = [
-        ("preview.png", (-1.0, -3.2, 1.70), (-1.4, 3.96, 1.90), 20.0),
-        ("preview-room2.png", (11.3, -3.0, 1.70), (11.3, 3.96, 1.90), 27.0),
-        ("preview-final.png", (15.0, -2.0, 1.65), (19.46, 0.0, 1.55), 42.0),
-    ]
+    rooms = {room["id"]: room for room in spec["rooms"]}
+    previews = []
+    for preview in spec["previews"]:
+        room = rooms[preview["room_id"]]
+        ox, oy, _ = room["origin"]
+        depth = room["dimensions"]["depth"]
+        location = (ox, oy - depth * 0.34, 1.70)
+        target = (ox, oy + depth * 0.12, 1.75)
+        lens = 30.0 if preview["kind"] == "room" else 38.0
+        previews.append((preview["filename"], location, target, lens))
     for index, (filename, location, target, lens) in enumerate(previews, start=1):
         camera = _preview_camera(index, location, target, lens)
         scene.camera = camera
@@ -48,15 +53,13 @@ def export_complete_artifacts(spec, build_spec_path, output):
         raise RuntimeError(f"Complete GLB export did not finish: {result}")
 
     artifacts = []
-    artifact_names = (
+    artifact_names = [
         "museum.blend",
         "museum.glb",
         "museum-content.json",
         "museum-plan.v1.json",
-        "preview.png",
-        "preview-room2.png",
-        "preview-final.png",
-    )
+        *[preview["filename"] for preview in spec["previews"]],
+    ]
     for filename in artifact_names:
         path = output / filename
         artifacts.append({"path": filename, "size": path.stat().st_size, "sha256": _sha256(path)})
@@ -65,23 +68,24 @@ def export_complete_artifacts(spec, build_spec_path, output):
     if bpy.app.version[:2] not in {(4, 5), (5, 2)}:
         warnings.append(f"Blender {version} is outside explicitly tested adapter versions.")
     report = {
-        "schema_version": "1.0",
+        "schema_version": "2.0",
+        "exhibition_slug": spec["exhibition_slug"],
         "status": "success",
         "blender_version": version,
-        "room_count": 2,
-        "connection_count": 1,
+        "room_count": len(spec["rooms"]),
+        "connection_count": len(spec["connections"]),
         "artwork_ids": [painting["artwork_id"] for painting in spec["paintings"]],
         "object_counts": {
-            "room_collections": 2,
-            "room_floors": 2,
-            "wall_segments": 12,
-            "corridor_segments": 4,
-            "paintings": 8,
-            "frames": 8,
-            "label_anchors": 8,
-            "route_stops": 8,
-            "painting_lights": 8,
-            "room_fills": 2,
+            "room_collections": len(spec["rooms"]),
+            "room_floors": len(spec["rooms"]),
+            "wall_segments": 4 if len(spec["rooms"]) == 1 else 12,
+            "corridor_segments": len(spec["connections"]) * 4,
+            "paintings": len(spec["paintings"]),
+            "frames": len(spec["paintings"]),
+            "label_anchors": len(spec["paintings"]),
+            "route_stops": len(spec["route"]),
+            "painting_lights": len(spec["paintings"]),
+            "room_fills": len(spec["rooms"]),
             "visitor_spawns": 1,
             "exported_cameras": 1,
         },
