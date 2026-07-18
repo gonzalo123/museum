@@ -4330,4 +4330,4 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       <main class="exhibition-index exhibition-index--message">
         <section class="panel"><p role="status">${e.preparing}</p></section>
       </main>`}},$w=document.querySelector(`#app`);if($w===null)throw Error(`UI_ELEMENT_MISSING: #app`);new Qw($w).start();
-//# sourceMappingURL=index-CrbFYMbI.js.map
+//# sourceMappingURL=index-Bb2cCgsb.js.map
