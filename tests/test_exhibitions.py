@@ -156,9 +156,7 @@ def test_delete_previews_then_removes_registry_entry_and_generated_paths(
                         "slug": "primera",
                         "status": "draft",
                         "summary": "Primera exposición.",
-                        "plan_path": (
-                            history_path / "revisions/museum-plan.v0001.json"
-                        )
+                        "plan_path": (history_path / "revisions/museum-plan.v0001.json")
                         .relative_to(tmp_path)
                         .as_posix(),
                         "cover_source": cover.relative_to(tmp_path).as_posix(),

@@ -30,6 +30,7 @@ THEME = "Una exposición sobre la figura de Ariadna"
 
 def test_discovery_dry_run_derives_slug_without_provider_or_writes(tmp_path: Path) -> None:
     catalog_path = _write_catalog(tmp_path)
+    output = tmp_path / "proposal"
 
     result = prepare_exhibition_discovery(
         theme=THEME,
@@ -37,6 +38,7 @@ def test_discovery_dry_run_derives_slug_without_provider_or_writes(tmp_path: Pat
         candidate_count=2,
         artwork_count=2,
         room_count=2,
+        output_path=output,
     )
 
     assert suggest_slug(THEME) == "ariadna"
@@ -49,6 +51,7 @@ def test_discovery_cli_dry_run_uses_uv_entrypoint_contract(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     catalog_path = _write_catalog(tmp_path)
+    output = tmp_path / "proposal"
 
     exit_code = main(
         [
@@ -64,6 +67,8 @@ def test_discovery_cli_dry_run_uses_uv_entrypoint_contract(
             "2",
             "--candidate-count",
             "2",
+            "--output",
+            str(output),
             "--dry-run",
         ]
     )
