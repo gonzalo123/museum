@@ -1,0 +1,276 @@
+{
+  "schema_version": "2.0",
+  "exhibition_slug": "ninfas",
+  "plan_version": 2,
+  "title": "Ninfas: del cuerpo observado a la agencia colectiva",
+  "thesis": "La exposición traza un recorrido desde la ninfa como cuerpo aislado, sorprendido y contemplado por una mirada externa, hasta la ninfa como sujeto que actúa en grupo, seduce, protege, cerca o consuela colectivamente. El desenlace, con las Oceánides de Doré acompañando a Prometeo, cierra el relato en una ambigüedad deliberada entre el deseo, el peligro y la resistencia compartida.",
+  "entrance_room_id": "bodies-of-nature",
+  "rooms": [
+    {
+      "id": "bodies-of-nature",
+      "title": "Cuerpos observados: la ninfa como naturaleza"
+    },
+    {
+      "id": "desire-and-response",
+      "title": "Ninfas en acción: cerco, deseo y resistencia colectiva"
+    }
+  ],
+  "connection_id": "nature-to-desire",
+  "route": [
+    {
+      "order": 1,
+      "room_id": "bodies-of-nature",
+      "artwork_id": "242071c1640a803bba34c7829e4cb2d7",
+      "object_name": "artwork_242071c1640a803bba34c7829e4cb2d7"
+    },
+    {
+      "order": 2,
+      "room_id": "bodies-of-nature",
+      "artwork_id": "53be594f9baa45aeaed520524097bcd4",
+      "object_name": "artwork_53be594f9baa45aeaed520524097bcd4"
+    },
+    {
+      "order": 3,
+      "room_id": "bodies-of-nature",
+      "artwork_id": "34c071c1640a8075ae37fb25cf8e6c73",
+      "object_name": "artwork_34c071c1640a8075ae37fb25cf8e6c73"
+    },
+    {
+      "order": 4,
+      "room_id": "bodies-of-nature",
+      "artwork_id": "2eb071c1640a80b1acfcca4b11bd756b",
+      "object_name": "artwork_2eb071c1640a80b1acfcca4b11bd756b"
+    },
+    {
+      "order": 5,
+      "room_id": "desire-and-response",
+      "artwork_id": "15b071c1640a80babb88e94d9622e2fc",
+      "object_name": "artwork_15b071c1640a80babb88e94d9622e2fc"
+    },
+    {
+      "order": 6,
+      "room_id": "desire-and-response",
+      "artwork_id": "f6a1f95c4a144aa893febcc1f365ef4f",
+      "object_name": "artwork_f6a1f95c4a144aa893febcc1f365ef4f"
+    },
+    {
+      "order": 7,
+      "room_id": "desire-and-response",
+      "artwork_id": "24a071c1640a809cbd72ef7b265147af",
+      "object_name": "artwork_24a071c1640a809cbd72ef7b265147af"
+    },
+    {
+      "order": 8,
+      "room_id": "desire-and-response",
+      "artwork_id": "314071c1640a802e8db1eea183048bdc",
+      "object_name": "artwork_314071c1640a802e8db1eea183048bdc"
+    }
+  ],
+  "artworks": [
+    {
+      "id": "242071c1640a803bba34c7829e4cb2d7",
+      "object_name": "artwork_242071c1640a803bba34c7829e4cb2d7",
+      "route_order": 1,
+      "room_id": "bodies-of-nature",
+      "title": "Aretusa",
+      "author": "Benjamin West",
+      "century": "XIX",
+      "styles": [
+        "Neoclasicismo",
+        "romanticismo"
+      ],
+      "deities": [
+        "Aretusa",
+        "Náyade"
+      ],
+      "mortals": [],
+      "museum": "High Museum of Art de Atlanta",
+      "review_markdown": "Aretusa (Benjamin West)\nXIX, Neoclasicismo (High Museum of Art de Atlanta)\n\nRepresenta a Aretusa, una náyade o ninfa acuática en la mitología griega, asociada al manantial que lleva su nombre en la isla de Ortygia, cerca de Siracusa.\n\nEn la metamorfosis de Ovidio, Aretusa, ninfa y doncella de Artemisa, es sorprendida por el dios fluvial Alfeo mientras se baña y para escapar, se transforma en fuente. West sitúa al espectador en el punto de vista del propio Alfeo, es decir, como el “mirón” que acaba de descubrir a la ninfa, reforzando el efecto narrativo del mito.\n\nEl blanco de la sábana que la cubre parcialmente simboliza la pureza y juramento a Artemisa, mientras que el rojo de la otra sábana evoca pasión, peligro y violencia.\n\nLa mirada directa de la náyade al espectador transforma la experiencia visual en una interacción íntima y provocativa, convirtiendo al observador en un cómplice voyeur que irrumpe en su privacidad divina. Esta línea de tensión fuerte genera una carga erótica sutil, pero con un matiz romántico. Las mejillas sonrosadas contrastan con la palidez etérea de la piel, iluminada totalmente.\n\nEl gesto de la ninfa alisándose el cabello con ambas manos genera una segunda línea de tensión que se prolonga desde los brazos alzados hasta el torso, creando un movimiento ascendente que contrabalancea la curva descendente del cuerpo, en forma de S.\n\nLas ramas que asoman en la parte superior izquierda proporcionan elementos verticales que equilibran las curvas dominantes y aportan una atmósfera etérea.\n\nLos tonos nacarados y luminosos de la piel de Aretusa contrastan dramáticamente con los azules profundos del fondo, creando un efecto de modelado que confiere volumen y presencia física a la figura.\n\nBenjamin West (1738-1820) nació en Springfield, Pensilvania, en una familia cuáquera humilde, pero viajó a Italia en 1760 para estudiar a los maestros renacentistas y barrocos. Se inserta en la escuela británica de historia con fundamento neoclásico (ideal clásico, decoro, composición clara) y apertura a lo romanticismo (énfasis afectivo y atmosférico).",
+      "display_image": {
+        "path": "textures/artwork_242071c1640a803bba34c7829e4cb2d7.png",
+        "width": 618,
+        "height": 859,
+        "aspect_ratio": 0.7194,
+        "mean_luminance": 71.9774
+      }
+    },
+    {
+      "id": "53be594f9baa45aeaed520524097bcd4",
+      "object_name": "artwork_53be594f9baa45aeaed520524097bcd4",
+      "route_order": 2,
+      "room_id": "bodies-of-nature",
+      "title": "La dríade",
+      "author": "Evelyn De Morgan",
+      "century": "XIX",
+      "styles": [
+        "Prerrafaelismo"
+      ],
+      "deities": [
+        "Dríade"
+      ],
+      "mortals": [],
+      "museum": "De Morgan Centre Londres",
+      "review_markdown": "La dríade (Evelyn De Morgan) \nXIX, Prerrafaelismo (De Morgan Centre, Londres)\n\nRepresenta a una dríada, o ninfas de los árboles (especialmente los robles). Las dríadas, que surgieron del árbol de la sabiduría en el jardín de las Hespérides, no eran inmortales, pero vivían muchos años.\n\nLa pintora muestra a la dríade en la verticalidad del cuadro, cubriéndose el pecho como las Afroditas púdicas clásicas, influencia característica prerrafaelita. Las flores moradas a los pies representan a la diosa Iris, mensajera de los dioses, que suministra nubes para la lluvia y nutre los árboles.",
+      "display_image": {
+        "path": "textures/artwork_53be594f9baa45aeaed520524097bcd4.png",
+        "width": 305,
+        "height": 760,
+        "aspect_ratio": 0.4013,
+        "mean_luminance": 90.7916
+      }
+    },
+    {
+      "id": "34c071c1640a8075ae37fb25cf8e6c73",
+      "object_name": "artwork_34c071c1640a8075ae37fb25cf8e6c73",
+      "route_order": 3,
+      "room_id": "bodies-of-nature",
+      "title": "Oceánide",
+      "author": "Annie Louisa Swynnerton",
+      "century": "XIX",
+      "styles": [
+        "Simbolismo"
+      ],
+      "deities": [
+        "Oceánides"
+      ],
+      "mortals": [],
+      "museum": "Cartwright Hall Art Gallery Bradford",
+      "review_markdown": "Oceánide (Annie Louisa Swynnerton)\nXIX, Simbolismo (Cartwright Hall Art Gallery, Bradford).\n\nRepresenta a una oceánide, una de las 3000 ninfas acuáticas hijas de Océano y Tetis. Las oceánides no son simples habitantes del mar, sino divinidades menores asociadas a las aguas primordiales, a las fuentes, a los ríos, a las nubes y a las corrientes que fertilizan la tierra. Swynnerton no presenta aquí a la oceánide como una criatura narrativa, vinculada a un episodio concreto, sino como una encarnación simbólica del agua: una presencia femenina que emerge de la superficie marina como si formara parte de ella.\n\nA diferencia de las nereidas, las cincuenta hijas de Nereo que habitaban el mar Mediterráneo, el dominio de las oceánides se extendía a todas las aguas de la tierra. Algunas de ellas alcanzaron protagonismo propio: Metis, primera esposa de Zeus, personificación de la prudencia; Estigia, el río del inframundo cuyas aguas sellaban los juramentos de los dioses; o Calipso, la ninfa que retuvo a Ulises en su isla durante siete años. Sin embargo, la mayoría de las tres mil permanecían en el anonimato colectivo, como fuerzas difusas de la naturaleza húmeda, presencias invisibles en cada corriente de agua.\n\nComposición vertical que sitúa a la figura ligeramente desplazada hacia la derecha. La ninfa mira hacia la izquierda, aunque no queda claro si observa su mano, enredada en el cabello, o un punto fuera del cuadro. Esa ambigüedad hace que la mirada del espectador se desplace en diagonal desde el rostro hasta la mano, en una línea de tensión fuerte.\n\nEl horizonte elevado sitúa al espectador en una posición baja, muy cercana a la ninfa, como si flotáramos junto a ella. Otra línea de tensión descendente, pero hacia el lado contrario, la forma el cabello que cae hacia la derecha. Esto genera una sutil estructura piramidal que estabiliza la composición y evoca la solidez clásica. El peso compositivo recae claramente hacia la derecha, acentuado por la masa montañosa del fondo, pero se equilibra mediante la fuerza de la mirada de la ninfa y la sugerencia de una roca o forma oscura en el tercio superior izquierdo, creando un contrapeso.\n\nEl agua que rodea a la ninfa genera una estructura circular que invita a girar visualmente alrededor de su cuerpo, en un movimiento fluido y eterno. El espacio positivo, la figura y el agua, domina, mientras que el negativo, cielo y montañas lejanas, proporciona profundidad y respiro.\n\nPaleta rica en colores vivos, con azules, verdes, rojos, malvas y ocres. El agua es el gran elemento de la obra: envuelve a la figura, refleja la luz y llega incluso a salpicar visualmente la superficie del cuadro. La luz incide de frente sobre la ninfa y resalta la humedad de la piel mediante pequeños brillos. Los pómulos sonrojados aportan calidez y vida, mientras que los azules y verdes del mar mantienen la sensación de frescor, movimiento y profundidad.\n\nAnnie Louisa Swynnerton (1844-1933) fue una pintora británica formada en la Manchester School of Art y en la Académie Julian de París. Su estilo combina una figura sólida, bien construida, con una pincelada suelta y luminosa. En *Oceánida* se aprecia esa mezcla: el cuerpo tiene volumen y presencia, mientras el agua se resuelve con manchas vibrantes y reflejos cambiantes.\n\nLa obra pertenece al entorno del Simbolismo británico, aunque incorpora elementos del Prerrafaelismo y del Impresionismo. Del Simbolismo toma la figura femenina como imagen ligada al mito y a la naturaleza. Del Prerrafaelismo conserva el interés por el cabello, la belleza idealizada y los temas legendarios. Del Impresionismo adopta la luz, la pincelada rápida y la sensación de movimiento. El resultado es una imagen en la que el agua y la humedad no funcionan solo como fondo, sino como verdadero centro visual y poético de la pintura.",
+      "display_image": {
+        "path": "textures/artwork_34c071c1640a8075ae37fb25cf8e6c73.png",
+        "width": 994,
+        "height": 899,
+        "aspect_ratio": 1.1057,
+        "mean_luminance": 120.472
+      }
+    },
+    {
+      "id": "2eb071c1640a80b1acfcca4b11bd756b",
+      "object_name": "artwork_2eb071c1640a80b1acfcca4b11bd756b",
+      "route_order": 4,
+      "room_id": "bodies-of-nature",
+      "title": "Ninfa Abducida por un Fauno",
+      "author": "Alexandre Cabanel",
+      "century": "XIX",
+      "styles": [
+        "Academicismo"
+      ],
+      "deities": [
+        "Ninfas"
+      ],
+      "mortals": [],
+      "museum": "Museo de Orsay París",
+      "review_markdown": "Ninfa Abducida por un Fauno (Alexandre Cabanel)\nSiglo XIX, Academicismo (Musée d'Orsay de París)\n\nRepresenta a una ninfa siendo raptada por un fauno, criatura del cortejo dionisíaco (el thíasos) que encarna la fusión entre lo humano y lo salvaje, el impulso primordial, el deseo sin freno. La obra captura el eterno conflicto griego entre lo apolíneo y lo dionisíaco: el orden frente al caos, la razón frente al instinto, la luz frente a la sombra. La ninfa representa el ideal apolíneo de belleza pura, armoniosa y luminosa, mientras que el fauno encarna lo dionisíaco, lo salvaje e irracional que irrumpe para destruir esa armonía.\n\nComposición diagonal ascendente que atraviesa el cuerpo arqueado de la ninfa, creando una línea de tensión que sugiere tanto resistencia como inevitabilidad. Este eje diagonal contrasta con la curvatura en C del fauno, cuyo cuerpo literalmente devora a la ninfa, encerrándola en una trampa de la que no hay escape. Juntas, ambas figuras construyen un triángulo escultórico.\n\nEl espacio negativo se resuelve en una masa arbórea cerrada a la izquierda que funciona como hortus conclusus (jardín cerrado), un cerco natural que aísla la escena, la vuelve íntima y refuerza la sensación de no-escape. A la derecha, en cambio, el follaje se abre y deja entrar un tramo de cielo con horizonte bajo, lo que sugiere un punto de vista ligeramente elevado del espectador. Ese claro actúa como respiro visual y, además, compensa el peso que carga el lado izquierdo por la presencia más oscura y compacta del fauno.\n\nDestaca el escorzo del cuerpo de la ninfa con el brazo izquierdo que se estira en un gesto de desesperanza, buscando una salvación que no llega, mientras que su cabeza se echa hacia atrás en una mezcla de abandono y resistencia. Este escorzo acentúa su vulnerabilidad, convirtiéndola en un objeto de deseo purificado por la luz blanca de su propia piel.\n\nPaleta de contrastes muy marcados. La ninfa aparece con una piel blanca y nacarada, totalmente iluminada y con transiciones suaves, un recurso típico de Cabanel para idealizar el cuerpo y asociarlo a la pureza. Frente a ella, el fauno se construye en claroscuro: más oscuro, más terroso, como si perteneciera a otro registro moral y físico. La corona de flores rojas concentra el acento cromático y funciona como signo de pasión y deseo.\n\nLos detalles terminan de situarnos en el mito: la piel de animal salvaje que viste y la flauta de Pan (flauta de cañas) aluden directamente al universo de faunos y sátiros, vinculados a la música, el bosque y lo instintivo.\n\nAlexandre Cabanel (1823-1889) nació en Montpellier, hijo de un carpintero humilde, mostrando talento precoz que lo llevó a estudiar en la escuela local de bellas artes a los once años. En 1839, con una beca municipal, se mudó a París, ingresando en la École des Beaux-Arts en 1840 bajo la tutela de François-Édouard Picot, discípulo de Jacques-Louis David.\n\nGanó el Prix de Rome en 1845, lo que le permitió residir en la Villa Medici y absorber directamente el legado clásico. A su regreso, se convirtió en el pintor predilecto del Segundo Imperio francés y profesor de la École, formando a generaciones enteras de artistas académicos.\n\nEl Academicismo del siglo XIX defendía la supremacía del dibujo sobre el color, la perfección técnica sobre la expresión emocional, y la mitología clásica como fuente inagotable de temas elevados. Esta escuela representaba el establishment artístico oficial, en directa oposición al Impresionismo emergente.",
+      "display_image": {
+        "path": "textures/artwork_2eb071c1640a80b1acfcca4b11bd756b.png",
+        "width": 549,
+        "height": 929,
+        "aspect_ratio": 0.591,
+        "mean_luminance": 97.5217
+      }
+    },
+    {
+      "id": "15b071c1640a80babb88e94d9622e2fc",
+      "object_name": "artwork_15b071c1640a80babb88e94d9622e2fc",
+      "route_order": 5,
+      "room_id": "desire-and-response",
+      "title": "Ninfas y sátiro",
+      "author": "William-Adolphe Bouguereau",
+      "century": "XIX",
+      "styles": [
+        "Academicismo"
+      ],
+      "deities": [
+        "Ninfas"
+      ],
+      "mortals": [],
+      "museum": "Instituto de Arte Clark Massachusetts",
+      "review_markdown": "Ninfas y sátiro (William-Adolphe Bouguereau)\nSiglo XIX, Academicismo (Instituto de Arte Clark, Massachusetts)\n\nRepresenta un grupo de ninfas, divinidades menores femeninas asociadas a lugares naturales específicos, como fuentes, ríos, montañas o bosques, rodeando a un sátiro, parte del séquito del dios Dioniso.\n\nLas ninfas representan la gracia y la belleza, mientras que el sátiro representa el desenfreno y la lujuria. Tensión entre el carácter sensual y juguetón de las ninfas y la torpeza cómica del sátiro. La obra evoca la tensión y la atracción existentes entre lo racional y lo instintivo, lo espiritual y lo carnal.\n\nComposición triangular, en forma de pirámide invertida que genera una sensación de movimiento descendente, enfatizando la fuerza de las ninfas que dominan al sátiro y provocan un aparente desequilibrio. Es un contraste dinámico que rompe con la estabilidad del triángulo y dota al cuadro de mayor vitalidad. La forma triangular es un recurso clásico en la pintura académica, heredado del Renacimiento, que busca evocar equilibrio y monumentalidad.\n\nLas líneas diagonales creadas por las extremidades de las figuras dirigen la mirada del espectador hacia la interacción central entre las ninfas y el sátiro. Estas líneas generan un dinamismo que contrasta con el fondo sereno del paisaje. El movimiento del agua y las posiciones tensas de los personajes refuerzan la narrativa del conflicto.\n\nPaleta suave y cálida que resalta los tonos de piel, contrastando con los verdes oscuros del fondo. La luz se centra en las figuras humanas, especialmente en las ninfas, iluminando sus cuerpos como un símbolo de pureza y divinidad. El claroscuro añade profundidad y destaca las formas anatómicas.\n\nBouguereau fue uno de los máximos exponentes del academismo, un movimiento artístico tradicionalista del siglo XIX promovido principalmente por la burguesía. Este movimiento buscaba perpetuar los ideales clásicos de belleza y técnica, en abierta oposición a las propuestas radicalmente innovadoras de corrientes como el impresionismo.",
+      "display_image": {
+        "path": "textures/artwork_15b071c1640a80babb88e94d9622e2fc.png",
+        "width": 647,
+        "height": 942,
+        "aspect_ratio": 0.6868,
+        "mean_luminance": 67.7545
+      }
+    },
+    {
+      "id": "f6a1f95c4a144aa893febcc1f365ef4f",
+      "object_name": "artwork_f6a1f95c4a144aa893febcc1f365ef4f",
+      "route_order": 6,
+      "room_id": "desire-and-response",
+      "title": "Hylas y las ninfas",
+      "author": "John William Waterhouse",
+      "century": "XIX",
+      "styles": [
+        "Neoclasicismo",
+        "Prerrafaelismo"
+      ],
+      "deities": [
+        "Ninfas"
+      ],
+      "mortals": [
+        "Hylas"
+      ],
+      "museum": "Manchester Art Gallery",
+      "review_markdown": "Hylas y las ninfas (John William Waterhouse)\nXIX, Neoclasicismo/Prerrafaelismo (Manchester Art Gallery)\n\nRepresenta a Hylas, uno de los Argonautas, que fue raptado por las ninfas debido a su belleza. La disposición de las ninfas y su mirada hacia Hylas crean un efecto de atracción y seducción.\n\n\nHoy he ido al cine a ver la peli Furiosa, de la saga Mad Max (una saga de la que soy muy fan). Pues bien, no voy a hablar de la peli, sino de un cuadro que sale un momento (no es ningún spoiler). Dentro hilo.\n\nEl cuadro en cuestión es “Hylas y las ninfas”, una cuadro del siglo XIX del pintor británico John William Waterhouse, que se puede ver en la Galería de Arte de Manchester.\n\nRepresenta a Hylas, uno de los Argonautas, que durante el viaje en búsqueda del vellocino de oro fue enviado por Jasón a buscar agua encontró una fuente habitada por ninfas que, atraídas por su extraordinaria belleza, se enamoraron de él al instante.\n\nMientras Hylas llenaba su cántaro, las ninfas lo atrajeron hacia el agua y lo llevaron a las profundidades del manantial. Los argonautas buscaron a Hylas pero nunca lo encontraron y tuvieron que abandonar la búsqueda y continuar con la expedición.\n\nEl mito de Hylas y las ninfas simboliza la seducción irresistible y la pérdida repentina. La belleza de Hylas lo convierte en objeto de deseo, lo que lleva a su desaparición.\n\nAunque también puede interpretarse como una reflexión sobre la juventud y la belleza, y como estas cualidades pueden atraer tanto admiración como peligro.\n\nLa obra tiene una composición circular en la que todas las ninfas dirigen su mirada a Hylas, creando unas líneas de tensión que convergen en él, estableciendo la figura del argonauta como punto focal.\n\nEl autor ingles forma parte de la escuela prerrafaelita, un movimiento que surge en Inglaterra a mediados del siglo XIX. El movimiento nace como un rechazo a las convecciones académicas que predominaban en la época.\n\nLos artistas prerrafaelitas ven como la culmen del arte los estilos del Alto Renacimiento, que llego a su culmen con Migue Ángel y Rafael.\n\nLa obra evoca un cierto ambiente turbio, con las miradas de las ninfas hacia Hylas.\n\nEste cuadro fue noticia en el 2018, con el movimiento MeToo y fue retirado del museo en el que exponía ante las críticas del neopuritarismo. Un neopuritarismo que nunca se había interesado por el prerrefaelismo.\n\nLa idealización de la belleza clásica. Una idealización irreal que solo busca el recuerdo de mundo clásico visto como un problema en la sociedad actual, en la que nuestra nueva neolengua necesita quitar obras de arte de los museos.\n\nParece ser que el arte no puede generar emociones turbias y somos todos menores de edad que necesitamos que nos tutelen y nos limiten el acceso a las obras.\n\nPues esto es todo. El cuadro, y el movimiento prerrafaelita me encanta. Es turbio y bello a la vez. Verlo en una peli en el cine me ha emocionado. Lo sé, soy un tío raro.",
+      "display_image": {
+        "path": "textures/artwork_f6a1f95c4a144aa893febcc1f365ef4f.png",
+        "width": 1453,
+        "height": 875,
+        "aspect_ratio": 1.6606,
+        "mean_luminance": 68.8435
+      }
+    },
+    {
+      "id": "24a071c1640a809cbd72ef7b265147af",
+      "object_name": "artwork_24a071c1640a809cbd72ef7b265147af",
+      "route_order": 7,
+      "room_id": "desire-and-response",
+      "title": "Las Nereidas",
+      "author": "Joaquin Sorolla",
+      "century": "XIX",
+      "styles": [
+        "Luminismo"
+      ],
+      "deities": [
+        "Nereida"
+      ],
+      "mortals": [],
+      "museum": "Malacañang Palace Filipinas",
+      "review_markdown": "Las Nereidas (Joaquin Sorolla)\nXIX, Luminismo. (Malacañang Palace, Filipinas)\n\nRepresenta a un grupo de Nereidas, las cincuenta ninfas marinas hijas de Nereo y Doris que actúan como personificaciones benignas del mar, protectoras de navegantes y representaciones de sus distintas facetas (espuma, playas, corrientes, ...). En la obra las ninfas rodean una embarcación en una conjunción perfecta de protección, seducción y una presencia ambivalente del mar, como belleza y peligro.\n\nLas líneas de tensión principales forman una diagonal fuerte a través de las Nereidas nadando y ascendiendo ligeramente, creando movimiento dinámico de derecha a izquierda, paralelo a la dirección del barco. Esto genera una sensación de flujo narrativo, como si las ninfas impulsaran o siguieran la embarcación.\n\nEl barco, orientado hacia la izquierda, dialoga con esa diagonal, que organiza la mirada del espectador primero a las figuras en primer plano, luego el batir espumoso del mar, y finalmente la embarcación y los hombres en ella.\n\nEl horizonte ligeramente elevado posiciona al espectador en una vista elevada, que implica que el plano del agua domina la visión y el espectador siente la extensión del mar.\n\nEl espacio positivo está ocupado por las figuras y el barco. El espacio negativo, el cielo pálido y la extensión uniforme del mar, actúa como escenario neutro que sirve para realzar las masas humanas y los brillos sobre las olas. El vacío del cielo equilibra la densidad de figuras en la parte media y baja del cuadro.\n\nPaleta cálida y mediterránea con azules verdosos y verde-mar para las aguas, blancos nacarados en la piel de las nereidas (que resaltan como focos), marrones cálidos y ocres en la embarcación, y azules pálidos/añil muy diluidos en el cielo en el espacio negativo que actúa como amortiguador cromático.\n\nSorolla capta una luz mágica y trabaja las transparencias del agua con una gran finura. La luz es espectacular, filtrándose a través del agua para crear efectos de transparencia y brillo, evocando volumen y textura en las olas espumosas.\n\nJoaquín Sorolla y Bastida (1863-1923), formado en la Academia de San Carlos de Valencia y perfeccionado en Roma y París, desarrolló un estilo personal que fusionaba la tradición mediterránea con las innovaciones europeas. Su obsesión por la luz y el color le valió el reconocimiento internacional.\n\nSorolla trasciende las categorías estilísticas tradicionales. Aunque formado en el academicismo, incorpora elementos del impresionismo (especialmente en el tratamiento de la luz) y del simbolismo. Su obra constituye una escuela propia: el \"luminismo mediterráneo\", caracterizado por la fusión de realismo técnico, idealismo formal y sensualidad cromática.",
+      "display_image": {
+        "path": "textures/artwork_24a071c1640a809cbd72ef7b265147af.png",
+        "width": 1907,
+        "height": 925,
+        "aspect_ratio": 2.0616,
+        "mean_luminance": 131.7887
+      }
+    },
+    {
+      "id": "314071c1640a802e8db1eea183048bdc",
+      "object_name": "artwork_314071c1640a802e8db1eea183048bdc",
+      "route_order": 8,
+      "room_id": "desire-and-response",
+      "title": "Las Oceánides",
+      "author": "Gustave Doré",
+      "century": "XIX",
+      "styles": [
+        "romanticismo"
+      ],
+      "deities": [
+        "Oceánides"
+      ],
+      "mortals": [],
+      "museum": "Museo de Orsay París",
+      "review_markdown": "Las Oceánides (Gustave Doré)\nSiglo XIX, Romanticismo (Musée d'Orsay, París) \n\nRepresenta a un grupo de Oceánides, ninfas del mar hijas de Océano y Tetis, que acuden a consolar a Prometeo encadenado a una roca, según la tragedia de Esquilo Prometeo encadenado. Estas ninfas, que encarnan ríos y fuentes, forman el coro de la tragedia que lamenta el castigo de Zeus al titán por robar el fuego para los humanos. En el fondo lejano, Prometeo sufre el ataque diario del águila que devora su hígado, un tormento eterno que solo acaba con Heracles matando al águila.\n\nEste detalle mitológico resalta la inmortalidad de Prometeo y la regeneración del hígado, un órgano que, curiosamente, en la biología moderna se sabe que se regenera gracias a la enzima telomerasa, permitiendo la recuperación completa incluso desde el 25% de su masa original.\n\nComposición de estructura piramidal ascendente, con la cúspide ocupada por la silueta lejana de Prometeo y el águila sobre la roca, pero el protagonismo desplazado hacia las Oceánides en el plano medio, que forman el coro del lamento.\n\nLa roca se desplaza a la izquierda, cargando el peso visual hacia ese lado, pero un grupo de ninfas que llega del horizonte y se sumerge en el mar actúa como contrapeso hacia la derecha.\n\nLas miradas de las ninfas de la roca, en escorzos, crean líneas de tensión cruzadas que generan caos y movimiento, como un torbellino alrededor de la roca, acompañado por el movimiento de las ninfas del horizonte. Una espiral sutil que guía la mirada del espectador en círculos, uniendo el oleaje, la roca y las figuras voladoras.\n\nLas ninfas se agolpan en los pies de la piedra, ocupando el espacio positivo junto a la roca. El mar agitado y el cielo crepuscular forman el espacio negativo, con un horizonte a media altura que da una sensación de amplitud.\n\nPaleta de azules verdosos fríos en el mar y la piel de las ninfas, con terrosos en la roca. Un rojo vivo en la corona de flores de una ninfa en primer plano rompe la monotonía y llama la atención. La luz difusa modela los cuerpos desde la penumbra, dando un aire dramático y melancólico.\n\nGustave Doré (1832–1883). Nacido en Estrasburgo, destacó como ilustrador de la Biblia, Dante y El Quijote, con miles de grabados. De formación mayoritariamente autodidacta, alcanzó enorme éxito comercial, aunque buscó siempre el reconocimiento como pintor académico.\n\nDoré pertenece al Romanticismo francés tardío, con toques simbolistas. La obra encarna plenamente la dimensión de lo sublime en el romanticismo, donde la pequeñez humana frente a la inmensidad del mar y del cielo tormentoso intensifica la sensación de destino trágico y confronta al espectador con la grandeza aterradora de las fuerzas divinas y naturales.",
+      "display_image": {
+        "path": "textures/artwork_314071c1640a802e8db1eea183048bdc.png",
+        "width": 1359,
+        "height": 927,
+        "aspect_ratio": 1.466,
+        "mean_luminance": 128.9918
+      }
+    }
+  ]
+}

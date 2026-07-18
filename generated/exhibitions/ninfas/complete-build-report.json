@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.0",
+  "exhibition_slug": "ninfas",
+  "status": "success",
+  "blender_version": "5.2.0",
+  "room_count": 2,
+  "connection_count": 1,
+  "artwork_ids": [
+    "242071c1640a803bba34c7829e4cb2d7",
+    "53be594f9baa45aeaed520524097bcd4",
+    "34c071c1640a8075ae37fb25cf8e6c73",
+    "2eb071c1640a80b1acfcca4b11bd756b",
+    "15b071c1640a80babb88e94d9622e2fc",
+    "f6a1f95c4a144aa893febcc1f365ef4f",
+    "24a071c1640a809cbd72ef7b265147af",
+    "314071c1640a802e8db1eea183048bdc"
+  ],
+  "object_counts": {
+    "room_collections": 2,
+    "room_floors": 2,
+    "wall_segments": 12,
+    "corridor_segments": 4,
+    "paintings": 8,
+    "frames": 8,
+    "label_anchors": 8,
+    "route_stops": 8,
+    "painting_lights": 8,
+    "room_fills": 2,
+    "visitor_spawns": 1,
+    "exported_cameras": 1
+  },
+  "source_hashes": {
+    "plan": "59873721eee2d8f08392233262a88e3e512fda658682f1b22a96fb5ae3afeb69",
+    "catalog": "7d5f99cd2a31404eba4c9e7241bda3492d9b0fdbc838d0ba131a612098494794",
+    "build_spec": "f4e09fba73ec4d71a64ca98fc0ea79ed9169f5c8c206a61d87924eedffa01b25",
+    "content": "c6a4cf8cc5c67917a8606da9b24851cc0010b632e24fa7c9c7d054f2f35e6256",
+    "staged_plan": "59873721eee2d8f08392233262a88e3e512fda658682f1b22a96fb5ae3afeb69"
+  },
+  "semantic_scene_sha256": "43c2bcde506c0b4e220ddb6aed207d42db6fdbb282241defa627a7614c6cebb4",
+  "artifacts": [
+    {
+      "path": "museum.blend",
+      "size": 17424176,
+      "sha256": "f5c6916a78658663e24cc3607e838caf7112bfff2a6dce9c9f083ad7a7233de3"
+    },
+    {
+      "path": "museum.glb",
+      "size": 17765060,
+      "sha256": "35dab88a4be566ec97d195a5f3645e3bf267b5a2eeea27e774d97ca3708d5d49"
+    },
+    {
+      "path": "museum-content.json",
+      "size": 28996,
+      "sha256": "c6a4cf8cc5c67917a8606da9b24851cc0010b632e24fa7c9c7d054f2f35e6256"
+    },
+    {
+      "path": "museum-plan.v1.json",
+      "size": 5737,
+      "sha256": "59873721eee2d8f08392233262a88e3e512fda658682f1b22a96fb5ae3afeb69"
+    },
+    {
+      "path": "preview.png",
+      "size": 739333,
+      "sha256": "8f1638f764baba61093e8c4b10c5de4619ab9ca0bb50db103c8b46837ff61cae"
+    },
+    {
+      "path": "preview-room2.png",
+      "size": 657895,
+      "sha256": "21d1317b06492cc4d4e357d3470ae22dc34c910ed5cc2f0faaa046b6746c5f61"
+    },
+    {
+      "path": "preview-final.png",
+      "size": 701391,
+      "sha256": "2bf77bbb487535976d2581a71a037e69abb8c380b9b652d76ffd64332a40273f"
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

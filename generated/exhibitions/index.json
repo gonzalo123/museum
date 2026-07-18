@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "exhibitions": [
+    {
+      "slug": "ninfas",
+      "title": "Ninfas: del cuerpo observado a la agencia colectiva",
+      "summary": "Ocho encuentros entre cuerpo, paisaje, deseo y acción colectiva.",
+      "room_count": 2,
+      "artwork_count": 8,
+      "manifest": {
+        "path": "ninfas/exhibition-manifest.json",
+        "size": 1854,
+        "sha256": "849ee558fd22f7cad9f8927b3d345721abdc098a9a577173b746bd64d8477e14"
+      },
+      "cover": {
+        "path": "ninfas/cover.png",
+        "size": 660578,
+        "sha256": "7f2b464f485452a166f841d58f94c86f91898e2bab26604eb4ea82846f666923"
+      },
+      "localizations": {
+        "en": {
+          "title": "Nymphs: From the Observed Body to Collective Agency",
+          "summary": "Eight encounters with body, landscape, desire and collective action."
+        }
+      }
+    },
+    {
+      "slug": "ariadna",
+      "title": "El hilo de Ariadna: abandono, laberinto y destino femenino",
+      "summary": "Un recorrido en dos salas por la figura de Ariadna abandonada en Naxos y su resonancia en otras heroínas del siglo XIX unidas por la espera, la traición y el destino femenino.",
+      "room_count": 2,
+      "artwork_count": 8,
+      "manifest": {
+        "path": "ariadna/exhibition-manifest.json",
+        "size": 2023,
+        "sha256": "cc4489c3c79b51966597806eecb118a96ccb2e57fd8f30759806f188de7655d5"
+      },
+      "cover": {
+        "path": "ariadna/cover.png",
+        "size": 1211622,
+        "sha256": "af38f88334eafe7561caf5cb3c7001350129c21933c4566fc5796c4978713f51"
+      },
+      "localizations": {
+        "en": {
+          "title": "Ariadne's Thread: Abandonment, the Labyrinth, and a Woman's Fate",
+          "summary": "A two-room journey through Ariadne, abandoned on Naxos, and her resonance in other 19th-century heroines bound by waiting, betrayal, and women's fate."
+        }
+      }
+    },
+    {
+      "slug": "menades",
+      "title": "Ménades y el éxtasis dionisíaco: locura sagrada en el siglo XIX",
+      "summary": "Un recorrido por el éxtasis dionisíaco y su reverso trágico: del frenesí ritual de las ménades al desmembramiento de Orfeo, según la pintura del siglo XIX.",
+      "room_count": 2,
+      "artwork_count": 8,
+      "manifest": {
+        "path": "menades/exhibition-manifest.json",
+        "size": 2025,
+        "sha256": "c7da2c4b4a9c8d99c75037e721ad2f721abed8aeb1cfc6406c612223d0ba9c62"
+      },
+      "cover": {
+        "path": "menades/cover.png",
+        "size": 1676520,
+        "sha256": "319a5ebc33509c97ee83f90879ccb2c1ea23e563262e18767b4e8df698ff0969"
+      },
+      "localizations": {
+        "en": {
+          "title": "Maenads and Dionysian Ecstasy: Sacred Madness in the 19th Century",
+          "summary": "A journey through Dionysian ecstasy and its tragic reverse: from the maenads' ritual frenzy to the dismemberment of Orpheus, in 19th-century painting."
+        }
+      }
+    }
+  ]
+}

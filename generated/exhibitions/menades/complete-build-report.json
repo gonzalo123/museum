@@ -1,0 +1,79 @@
+{
+  "schema_version": "2.0",
+  "exhibition_slug": "menades",
+  "status": "success",
+  "blender_version": "5.2.0",
+  "room_count": 2,
+  "connection_count": 1,
+  "artwork_ids": [
+    "2e4071c1640a80459fccecae16b15752",
+    "36f071c1640a8023a797e5075684ceb5",
+    "1bd071c1640a80ff8d76dd755abeeeee",
+    "171071c1640a80bea976fd0a53fec490",
+    "1a9071c1640a8099a166c6c39059cb97",
+    "34d071c1640a80e8be03cf6330e1391d",
+    "39a071c1640a804b95f5fb378f3fd957",
+    "bb6e6f8eb77a4d418a5a0fa2290774d9"
+  ],
+  "object_counts": {
+    "room_collections": 2,
+    "room_floors": 2,
+    "wall_segments": 12,
+    "corridor_segments": 4,
+    "paintings": 8,
+    "frames": 8,
+    "label_anchors": 8,
+    "route_stops": 8,
+    "painting_lights": 8,
+    "room_fills": 2,
+    "visitor_spawns": 1,
+    "exported_cameras": 1
+  },
+  "source_hashes": {
+    "plan": "36680da7fcb21dc38302bf91d3c0dee87b3b50ee355dfcfb31646e886b574dd4",
+    "catalog": "7d5f99cd2a31404eba4c9e7241bda3492d9b0fdbc838d0ba131a612098494794",
+    "build_spec": "5e1c289e2348f526ffe604f848102209c1a34724ccffb82edd1374df93250fa1",
+    "content": "e47b5456f49dac7856a5dec60fc8d442046bec4e12903b695bdb81f8cb6f90c8",
+    "staged_plan": "36680da7fcb21dc38302bf91d3c0dee87b3b50ee355dfcfb31646e886b574dd4"
+  },
+  "semantic_scene_sha256": "c1fd5295d76c407c0065eb1f5f5201e3f7a8065fdb5e9544c13257edeee2108d",
+  "artifacts": [
+    {
+      "path": "museum.blend",
+      "size": 16167788,
+      "sha256": "3aa9868f7e90e0ebdb7e503d7d6688e9bc3fc539f96edd712f667c6cf31659ef"
+    },
+    {
+      "path": "museum.glb",
+      "size": 16392424,
+      "sha256": "fa0cdebf653a0c981b7a0c94546e684c7ba1b82aa271efa977cb4522ea0c3c1b"
+    },
+    {
+      "path": "museum-content.json",
+      "size": 28122,
+      "sha256": "e47b5456f49dac7856a5dec60fc8d442046bec4e12903b695bdb81f8cb6f90c8"
+    },
+    {
+      "path": "museum-plan.v1.json",
+      "size": 5548,
+      "sha256": "36680da7fcb21dc38302bf91d3c0dee87b3b50ee355dfcfb31646e886b574dd4"
+    },
+    {
+      "path": "preview.png",
+      "size": 611782,
+      "sha256": "0db6cb8701ff42a6878f02f5bcaeef2a408ca845feb4f27354aa0f846fdf2b5e"
+    },
+    {
+      "path": "preview-room2.png",
+      "size": 632435,
+      "sha256": "1b4ad1de0f5037cdad7477aad12c81356c614049439cd443950f3e724ef05eb4"
+    },
+    {
+      "path": "preview-final.png",
+      "size": 675377,
+      "sha256": "14f6b699d968682c8bccf410f78fb9fe1f58d6f56fe7c439edbc8589b1ce95c6"
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "exhibition_slug": "menades",
+  "plan_version": 1,
+  "title": "Ménades y el éxtasis dionisíaco: locura sagrada en el siglo XIX",
+  "thesis": "La exposición explora la representación pictórica del culto a Dioniso y sus seguidoras, las ménades o bacantes, en el arte del siglo XIX. A través de dos salas se examina primero el éxtasis ritual, la danza frenética y el abandono de las convenciones sociales propio del tíaso dionisíaco, y en segundo lugar las consecuencias trágicas de ese furor incontrolado, ejemplificadas en el mito de Orfeo despedazado por las ménades tras rechazar su amor. Se contrasta el ideal apolíneo de orden y razón con el elemento dionisíaco de caos e instinto.",
+  "room_ids": [
+    "sala-tiaso",
+    "sala-orfeo"
+  ],
+  "artwork_ids": [
+    "2e4071c1640a80459fccecae16b15752",
+    "36f071c1640a8023a797e5075684ceb5",
+    "1bd071c1640a80ff8d76dd755abeeeee",
+    "171071c1640a80bea976fd0a53fec490",
+    "1a9071c1640a8099a166c6c39059cb97",
+    "34d071c1640a80e8be03cf6330e1391d",
+    "39a071c1640a804b95f5fb378f3fd957",
+    "bb6e6f8eb77a4d418a5a0fa2290774d9"
+  ],
+  "semantic_scene_sha256": "c1fd5295d76c407c0065eb1f5f5201e3f7a8065fdb5e9544c13257edeee2108d",
+  "scene": {
+    "path": "museum.glb",
+    "size": 16392424,
+    "sha256": "fa0cdebf653a0c981b7a0c94546e684c7ba1b82aa271efa977cb4522ea0c3c1b"
+  },
+  "content": {
+    "path": "museum-content.json",
+    "size": 28122,
+    "sha256": "e47b5456f49dac7856a5dec60fc8d442046bec4e12903b695bdb81f8cb6f90c8"
+  },
+  "report": {
+    "path": "complete-build-report.json",
+    "size": 2463,
+    "sha256": "12a3bffd533189888bc91806020b4f0c7f79dea123e481ba76345b52a14d4749"
+  },
+  "cover": {
+    "path": "cover.png",
+    "size": 1676520,
+    "sha256": "319a5ebc33509c97ee83f90879ccb2c1ea23e563262e18767b4e8df698ff0969"
+  },
+  "localizations": {
+    "en": {
+      "path": "museum-content.en.json",
+      "size": 22322,
+      "sha256": "4b735d2f422db10dff6e5f74d498100fdb3e077626ad381a14a3960d1d78ed79"
+    }
+  }
+}

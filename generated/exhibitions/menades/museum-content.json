@@ -1,0 +1,271 @@
+{
+  "schema_version": "2.0",
+  "exhibition_slug": "menades",
+  "plan_version": 1,
+  "title": "Ménades y el éxtasis dionisíaco: locura sagrada en el siglo XIX",
+  "thesis": "La exposición explora la representación pictórica del culto a Dioniso y sus seguidoras, las ménades o bacantes, en el arte del siglo XIX. A través de dos salas se examina primero el éxtasis ritual, la danza frenética y el abandono de las convenciones sociales propio del tíaso dionisíaco, y en segundo lugar las consecuencias trágicas de ese furor incontrolado, ejemplificadas en el mito de Orfeo despedazado por las ménades tras rechazar su amor. Se contrasta el ideal apolíneo de orden y razón con el elemento dionisíaco de caos e instinto.",
+  "entrance_room_id": "sala-tiaso",
+  "rooms": [
+    {
+      "id": "sala-tiaso",
+      "title": "El tíaso y el éxtasis"
+    },
+    {
+      "id": "sala-orfeo",
+      "title": "El precio del rechazo: la muerte de Orfeo"
+    }
+  ],
+  "connection_id": "conexion-central",
+  "route": [
+    {
+      "order": 1,
+      "room_id": "sala-tiaso",
+      "artwork_id": "2e4071c1640a80459fccecae16b15752",
+      "object_name": "artwork_2e4071c1640a80459fccecae16b15752"
+    },
+    {
+      "order": 2,
+      "room_id": "sala-tiaso",
+      "artwork_id": "36f071c1640a8023a797e5075684ceb5",
+      "object_name": "artwork_36f071c1640a8023a797e5075684ceb5"
+    },
+    {
+      "order": 3,
+      "room_id": "sala-tiaso",
+      "artwork_id": "1bd071c1640a80ff8d76dd755abeeeee",
+      "object_name": "artwork_1bd071c1640a80ff8d76dd755abeeeee"
+    },
+    {
+      "order": 4,
+      "room_id": "sala-tiaso",
+      "artwork_id": "171071c1640a80bea976fd0a53fec490",
+      "object_name": "artwork_171071c1640a80bea976fd0a53fec490"
+    },
+    {
+      "order": 5,
+      "room_id": "sala-tiaso",
+      "artwork_id": "1a9071c1640a8099a166c6c39059cb97",
+      "object_name": "artwork_1a9071c1640a8099a166c6c39059cb97"
+    },
+    {
+      "order": 6,
+      "room_id": "sala-tiaso",
+      "artwork_id": "34d071c1640a80e8be03cf6330e1391d",
+      "object_name": "artwork_34d071c1640a80e8be03cf6330e1391d"
+    },
+    {
+      "order": 7,
+      "room_id": "sala-orfeo",
+      "artwork_id": "39a071c1640a804b95f5fb378f3fd957",
+      "object_name": "artwork_39a071c1640a804b95f5fb378f3fd957"
+    },
+    {
+      "order": 8,
+      "room_id": "sala-orfeo",
+      "artwork_id": "bb6e6f8eb77a4d418a5a0fa2290774d9",
+      "object_name": "artwork_bb6e6f8eb77a4d418a5a0fa2290774d9"
+    }
+  ],
+  "artworks": [
+    {
+      "id": "2e4071c1640a80459fccecae16b15752",
+      "object_name": "artwork_2e4071c1640a80459fccecae16b15752",
+      "route_order": 1,
+      "room_id": "sala-tiaso",
+      "title": "La sacerdotisa de Baco",
+      "author": "John Collier",
+      "century": "XIX",
+      "styles": [
+        "Prerrafaelismo"
+      ],
+      "deities": [],
+      "mortals": [
+        "Bacante"
+      ],
+      "museum": "Colección privada",
+      "review_markdown": "La sacerdotisa de Baco (John Collier) \nXIX, Prerrafaelismo (Colección privada)\n\nRepresenta a una bacante, o mujer asociada al culto a Dioniso. Coronada con un tíaso (corona de hiedra) y portando un tirso, el bastón ritual rematado por una piña de pino, típico del dios y de sus seguidoras, las ménades o bacantes. La hiedra y la vid aparecen ligadas a Dioniso por su asociación con el vino y la vegetación propia del dios. La bacante porta también la piel de un animal salvaje (una nebris), para subrayar lo salvaje/exótico asociado al dios y su séquito.\n\nLos valores griegos aquí presentes no son los de la razón apolínea (orden y lógica), sino los de la manía dionisiaca. La conexión sagrada con lo salvaje y la ruptura de las normas sociales a través del ritual.\n\nComposición dominada por una verticalidad monumental que confiere a la figura una presencia casi arquitectónica.\n\nEl eje vertical atraviesa el centro del lienzo, desde la corona de hiedra en la cabeza hasta los pies de la figura, creando una columna humana que evoca las cariátides del Erecteión o las kore arcaicas. Esta sensación de monumentalidad se ve reforzada por el perfil griego y las facciones marcadas del rostro.\n\nLa vertical principal, trazada por el cuerpo erguido y el tirso elevado, aporta estabilidad y hieratismo. Esta se cruza con una diagonal descendente formada por el brazo extendido con el tirso, que continúa en el brazo izquierdo cruzado sobre la cintura, generando un triángulo que encierra la figura y crean un equilibrio entre quietud y tensión. Las diagonales introducen dinamismo, mientras que las verticales anclan la composición, evitando el desequilibrio.\n\nLa luz es cenital y ligeramente trasera. Este efecto ilumina con fuerza la parte superior del brazo y el hombro, mientras que el rostro queda en una penumbra suave, casi mística. Esta oscuridad sutil en el rostro refuerza la mirada fija y penetrante de la sacerdotisa, rompiendo la cuarta pared y sugiriendo un estado de trance.\n\nEl espacio negativo, compuesto por rocas cercanas y un fondo boscoso, actúa como un jardín cerrado (hortus conclusus), limitando el horizonte y enfocando la atención en la figura.\n\nEl peso visual del tirso a la izquierda podría desequilibrar el cuadro. Sin embargo, un claro de luz y unos árboles delgados en el espacio negativo actúan como contrapeso visual, devolviendo la armonía.\n\nPaleta rica pero contenida, dominada por tonos terrosos y verdes, con acentos en el naranja y negro de la piel de tigre para resaltar lo exótico. Los blancos cremosos de la túnica contrastan con los verdes oscuros del fondo, creando profundidad a través de los gradientes.\n\nJohn Collier (1850-1934) fue uno de los pintores más destacados de su generación, formado en la Slade School of Art y discípulo de Sir Lawrence Alma-Tadema. Aunque se le asocia con el Prerrafaelismo tardío, su estilo es más marcadamente Academicista.",
+      "display_image": {
+        "path": "textures/artwork_2e4071c1640a80459fccecae16b15752.png",
+        "width": 519,
+        "height": 692,
+        "aspect_ratio": 0.75,
+        "mean_luminance": 68.7879
+      }
+    },
+    {
+      "id": "36f071c1640a8023a797e5075684ceb5",
+      "object_name": "artwork_36f071c1640a8023a797e5075684ceb5",
+      "route_order": 2,
+      "room_id": "sala-tiaso",
+      "title": "Una Bacante",
+      "author": "Henrietta Rae",
+      "century": "XIX",
+      "styles": [
+        "Prerrafaelismo"
+      ],
+      "deities": [],
+      "mortals": [
+        "Bacante"
+      ],
+      "museum": null,
+      "review_markdown": "Una Bacante (Henrietta Rae) \nXIX, Prerrafaelismo (Colección privada)\n\nRepresenta a una Bacante, una de las mujeres del séquito orgiástico de Dioniso, dios del vino, la fertilidad, el teatro y la disolución ritual de los límites racionales. En la mitología griega, estas mujeres encarnaban el poder liberador y peligroso del dios: la manía dionisíaca que rompía las barreras entre lo humano y lo divino. Simbolizaban la liberación de las pasiones, la conexión con la naturaleza salvaje y el poder femenino disruptivo. \n\nRae presenta una versión contenida y estética de esta figura, idealizada para el gusto victoriano, pero cargada de sensualidad sutil.\n\nLa bacante sostiene un tirso, una vara larga coronada por una piña de pino, a veces entrelazada con hiedra y vid. Su morfología (una vara erecta rematada por un elemento bulboso) hacía inevitable la lectura fálica, y los griegos eran perfectamente conscientes de ello. No era una asociación accidental o tardía: formaba parte del sistema simbólico del culto a Dioniso, un culto profundamente vinculado a la fertilidad, la sexualidad y la generación de vida.\n\nComposición vertical, con la figura desnuda ocupando de manera dominante el espacio positivo y estableciendo un eje central. El cuerpo adopta un contrapposto elegante, próximo a la curva praxiteliana.\n\nLa pierna de apoyo sostiene el peso, mientras la otra se adelanta con suavidad, dando a la figura un ritmo tranquilo y equilibrado.\n\nLa bacante no grita, no baila, no se desploma ni se retuerce. Rae representa el éxtasis dionisíaco como una absorción silenciosa. Todo se concentra en el cuello inclinado, la mirada elevada y la boca apenas abierta, que sugiere respiración, deseo o trance. La vid deja de ser un elemento vegetal para convertirse en un signo de Dioniso. Por eso la bacante no parece mirar una planta, sino responder a lo que esa planta invoca.\n\nLa posición de las manos crea una diagonal ascendente: desde el tirso apoyado en la mano izquierda hasta la vid levantada en la derecha. Esa diagonal se refuerza con la inclinación de la cabeza y con la mirada de la Bacante, que conduce la atención hacia la rama. El tirso y la vid no son solo atributos simbólicos, sino también elementos que equilibran la composición: uno baja y estabiliza la figura; la otra asciende y aporta movimiento. El fondo vegetal funciona como un hortus conclusus, un espacio cerrado e íntimo que envuelve a la figura y la separa del exterior.\n\nPaleta de verdes oscuros, ocres y tonos dorados, muy cercana al gusto prerrafaelita por la naturaleza densa y decorativa. Sobre ese fondo sombrío destaca la claridad de la piel, iluminada de frente, especialmente en el pecho y el torso. La luz modela el cuerpo con suavidad, dejando sombras ligeras en brazos y piernas. El cabello rojizo (muy del gusto prerrafaelita), suelto y adornado con flores, añade una nota de sensualidad y refuerza la relación entre la figura, la naturaleza y el mundo dionisíaco.\n\nHenrietta Rae (1859-1928) fue una de las pintoras académicas más destacadas de la Inglaterra victoriana tardía. Formada en la Queen's Square School of Art y posteriormente en la Slade School of Fine Art, tuvo que superar las enormes barreras que el sistema artístico de la época oponía a las mujeres: la Royal Academy no las admitía como miembros de pleno derecho hasta 1936. Se especializó en grandes composiciones de figura, desnudos mitológicos y retratos, abordando con particular predilección los temas derivados de la mitología grecolatina y de la poesía romántica.\n\nRae se sitúa en la órbita del academicismo victoriano de influencia prerrafaelita. Comparte con el prerrafaelismo el cromatismo rico y saturado, la minuciosidad en el tratamiento del detalle vegetal y la predilección por los temas literarios y mitológicos.\n\nSin embargo, mantiene el rigor compositivo y el dominio del desnudo académico que la hermandad prerrafaelita original había denostado en favor del retorno a los primitivos italianos.\n\nEs una figura puente: más próxima a la segunda generación prerrafaelita que al núcleo fundacional de Rossetti y Hunt, e igualmente deudora del clasicismo de Leighton y Alma-Tadema.",
+      "display_image": {
+        "path": "textures/artwork_36f071c1640a8023a797e5075684ceb5.png",
+        "width": 465,
+        "height": 945,
+        "aspect_ratio": 0.4921,
+        "mean_luminance": 75.9157
+      }
+    },
+    {
+      "id": "1bd071c1640a80ff8d76dd755abeeeee",
+      "object_name": "artwork_1bd071c1640a80ff8d76dd755abeeeee",
+      "route_order": 3,
+      "room_id": "sala-tiaso",
+      "title": "Bacante junto al mar",
+      "author": "Jean-Baptiste-Camille Corot",
+      "century": "XIX",
+      "styles": [
+        "Realismo"
+      ],
+      "deities": [],
+      "mortals": [
+        "Bacante"
+      ],
+      "museum": "The Metropolitan Museum of Art",
+      "review_markdown": "Bacante junto al mar (Camille Corot)\nXIX, Realismo (Museo Metropolitano de Arte)\n\nRepresenta a una Bacante, mujeres mortales pertenecientes al séquito de Dioniso, el dios del vino, la fertilidad y el éxtasis. Las bacantes eran conocidas por su conexión con la naturaleza salvaje y el desenfreno.\n\nEl cuerpo de la bacante se extiende paralelamente al horizonte marino, creando una línea dominante que atraviesa el cuadro. Esta horizontalidad se ve reforzada por la posición del brazo derecho, funcionando como sustento y prolongando la línea horizontal. La figura ocupa el primer plano sobre un lecho natural, mientras que el fondo se divide entre la masa oscura del árbol a la izquierda, que actúa como contrapeso visual, y el espacio negativo.\n\nEl horizonte central divide el lienzo en dos mitades casi iguales, aportando estabilidad y uniendo la figura con el paisaje marino, reforzando la conexión entre la bacante y su entorno natural.\n\nEl espacio está organizado en tres planos principales: el primer plano con la figura reclinada, un plano intermedio con la vegetación y el árbol, y el fondo con el mar y el cielo. Esta organización crea profundidad y permite que la mirada recorra naturalmente la escena desde la figura hacia el horizonte.\nLas líneas verticales del árbol a la izquierda contrastan con la horizontalidad dominante, generando un ritmo visual que evita la monotonía y añade interés a la composición.\n\nLa principal línea de tensión creada por el cuerpo de la bacante, con una marcada horizontalidad, guía la mirada del espectador de izquierda a derecha. Esta línea se refuerza con la posición de los brazos: uno elevado sobre la cabeza y otro extendido a lo largo del cuerpo, creando un sustento horizontal adicional.\n\nLa postura de la bacante, con un brazo elevado sobre la cabeza y el otro extendido, establece una clara referencia a la tradición pictórica del desnudo reclinado, particularmente a la \"Venus dormida\" de Giorgione.\n\nPaleta de colores suaves y armoniosos, con predominio de tonos terrosos, verdes apagados y azules grisáceos.\n\nJean Baptiste Camille Corot (1796-1875), de familia acomodada, mantuvo una independencia estilística, desarrollando lo que se ha llamado un \"realismo poético\" que combina la observación directa de la naturaleza con una interpretación lírica y personal.",
+      "display_image": {
+        "path": "textures/artwork_1bd071c1640a80ff8d76dd755abeeeee.png",
+        "width": 1450,
+        "height": 941,
+        "aspect_ratio": 1.5409,
+        "mean_luminance": 105.5764
+      }
+    },
+    {
+      "id": "171071c1640a80bea976fd0a53fec490",
+      "object_name": "artwork_171071c1640a80bea976fd0a53fec490",
+      "route_order": 4,
+      "room_id": "sala-tiaso",
+      "title": "La bacante",
+      "author": "Gustave Courbet",
+      "century": "XIX",
+      "styles": [
+        "Realismo"
+      ],
+      "deities": [],
+      "mortals": [
+        "Bacante"
+      ],
+      "museum": "Colección privada",
+      "review_markdown": "La bacante (Gustave Courbet)\nSiglo XIX, Realismo (Colección privada)\n\nRepresenta a una bacante, sacerdotisas de Dioniso, dios del vino y el éxtasis. Las bacantes eran mujeres que participaban en los rituales dionisíacos, caracterizados por el desenfreno y el abandono de las convenciones sociales. \n\nComposición en S, con la bacante que yace diagonalmente sobre un paño rojo. La diagonal del cuerpo crea una sensación de reposo dinámico, mientras que la curva de las extremidades y el torso genera líneas de tensión que guían la mirada hacia los puntos clave, como el rostro y el objeto que sostiene en la mano.\n\nLa bacante ocupa la mayor parte del espacio que, con el fondo oscuro del espacio negativo, aumenta el dramatismo de la escena. Todo esto reforzado con la iluminación teatral, creando un efecto de claroscuro que remite al barroco y resalta la carnalidad de la figura.\n\nEl cuerpo desnudo y el gesto relajado evocan la idea de abandono y conexión con la naturaleza, reforzado por el cáliz de vino. El abandono extático de la figura simboliza la liberación de las convenciones sociales y la conexión con lo instintivo. La dualidad entre lo apolíneo y lo dionisíaco.\n\nGustave Courbet (1819-1877) fue el principal exponente del Realismo francés. Su obra se caracterizó por el rechazo al idealismo romántico y académico en favor de una representación directa de la realidad, aunque aún se perciben influencias del romanticismo.",
+      "display_image": {
+        "path": "textures/artwork_171071c1640a80bea976fd0a53fec490.png",
+        "width": 1071,
+        "height": 860,
+        "aspect_ratio": 1.2453,
+        "mean_luminance": 58.4969
+      }
+    },
+    {
+      "id": "1a9071c1640a8099a166c6c39059cb97",
+      "object_name": "artwork_1a9071c1640a8099a166c6c39059cb97",
+      "route_order": 5,
+      "room_id": "sala-tiaso",
+      "title": "Ménades exhaustas",
+      "author": "Lawrence Alma-Tadema",
+      "century": "XIX",
+      "styles": [
+        "Neoclasicismo"
+      ],
+      "deities": [
+        "Ménades"
+      ],
+      "mortals": [],
+      "museum": "Colección privada",
+      "review_markdown": "Ménades exhaustas (Lawrence Alma-Tadema)\nXIX, Neoclasicismo (Colección privada)\n\nRepresenta a las ménades, figuras centrales del culto dionisíaco en la antigua Grecia. Las ménades, ninfas encargadas de la crianza de Dioniso, fueron sus primeras seguidoras y forman parte de su séquito, junto con los sátiros y los silenos.\n\nLa obra recrea ese ambiente hedonista propio de los cultos dionisíacos. El artista captura el momento posterior al éxtasis: el agotamiento después del frenesí dionisíaco.\n\nComposición horizontal en “S”, con las figuras yacientes de las ménades que se encadenan formando una línea serpenteante, desde el primer plano hasta el fondo, dirigiendo la mirada del espectador a través de sus cuerpos tendidos.\n\nPlanos superpuestos con las tres mujeres en distintos planos, unas apoyadas sobre otras, creando una profundidad en una composición que, sin embargo, permanece muy cercana al plano frontal.\n\nPaleta cálida donde predominan los tonos ocres y dorados. Alma-Tadema acostumbra a utilizar una luz que realza la piel y los drapeados de las telas, generando un ambiente de intimidad y sensualidad.\n\nAlma-Tadema, perteneciente al Neoclasicismo tardío con influencias académicas victorianas, formaba parte de la corriente que se inspiraba en la exactitud histórica y en la idealización de la Antigüedad.\n\nLawrence Alma-Tadema (1836–1912) fue un pintor holandés formado en Bélgica y afincado en Inglaterra desde 1870, conocido por sus cuadros inspirados el mundo de Grecia y Roma. Sus obras inspiraron enormemente al cine. El mundo clásico recreado en películas como Quo Vadis, Ben-Hur y Gladiator, beben mucho de sus obras.",
+      "display_image": {
+        "path": "textures/artwork_1a9071c1640a8099a166c6c39059cb97.png",
+        "width": 1248,
+        "height": 580,
+        "aspect_ratio": 2.1517,
+        "mean_luminance": 105.2615
+      }
+    },
+    {
+      "id": "34d071c1640a80e8be03cf6330e1391d",
+      "object_name": "artwork_34d071c1640a80e8be03cf6330e1391d",
+      "route_order": 6,
+      "room_id": "sala-tiaso",
+      "title": "La juventud de Baco",
+      "author": "William-Adolphe Bouguereau",
+      "century": "XIX",
+      "styles": [
+        "Academicismo"
+      ],
+      "deities": [
+        "Dioniso"
+      ],
+      "mortals": [],
+      "museum": "Colección privada",
+      "review_markdown": "La juventud de Baco (William-Adolphe Bouguereau)\nXIX, Academicismo (Colección privada).\n\nRepresenta a Dioniso (el Baco romano), dios del vino, la vegetación, el éxtasis religioso, la locura ritual y el teatro. El mito de Dioniso es fundamental para entender la psique griega. Él representa el elemento dionisíaco (irracional, caótico, emocional, instintivo) que equilibra el elemento apolíneo (racional, ordenado, lógico). Su séquito, el tíaso, está compuesto por seguidores que han alcanzado ese estado de éxtasis a través de la danza y el vino.\n\nAunque la imagen que contemplamos tiene formato marcadamente horizontal, la composición interna se organiza mediante una sucesión de ejes verticales: cuerpos erguidos, brazos levantados, árboles y bastones. El joven Dioniso ocupa el centro simbólico de la obra, aunque está ligeramente desplazado hacia la derecha. Esa ligera desviación evita una simetría rígida y permite que la escena respire como una procesión en movimiento, con una lectura de izquierda a derecha.\n\nDioniso aparece como figura central, pero no de una manera frontal y estática. Su cuerpo moreno, erguido y casi escultórico, contrasta con las pieles más claras de las ménades y los amorcillos. Esto lo singulariza. Es el centro visual no solo por su posición, sino por su diferencia: su piel, su postura, su serenidad y el modo en que las demás figuras parecen orbitar en torno a él.\nEl modelo de Dioniso recuerda al Orestes perseguido por las Furias del mismo autor: un cuerpo masculino tenso y central que actúa como eje emocional y compositivo.\n\nLas líneas de tensión se generan principalmente a través de los brazos alzados de las figuras. Brazos que se elevan sosteniendo panderos, crótalos y tirsos. Una de las líneas de fuerza más claramente estructuradas es la de la ménade que danza alzando un brazo mientras extiende el otro. Esto genera una forma piramidal cuyo vértice superior converge con la figura del niño sobre Dioniso, trazando un eje diagonal que atraviesa el corazón de la obra.\n\nEn el plano inferior, la figura de la ménade desmayada (fruto del éxtasis dionisiaco) muestra el abandono total al poder del dios. Dioniso no invita, arrebata. Contraste entre su inmovilidad y la agitación de las figuras.\n\nEl fondo arbóreo, denso y oscuro, reduce al mínimo la apertura del horizonte y transforma el paisaje en un hortus conclusus pagano.\n\nPaleta suave, luminosa y cálida, contrastada con los verdes y marrones oscuros del bosque. La luz incide de frente y destaca especialmente la piel clara de las ménades, con ese acabado pulido y terso tan característico de Bouguereau.\n\nWilliam-Adolphe Bouguereau (1825-1905) fue uno de los grandes pintores académicos franceses del siglo XIX. Se formó en la École des Beaux-Arts de París y destacó por su dominio del dibujo, la anatomía y la pintura de figuras idealizadas. Su estilo se reconoce por las superficies muy pulidas, la precisión técnica y el uso frecuente de temas mitológicos, alegóricos y religiosos.\n\nLa obra pertenece al academicismo francés, un movimiento que valoraba la corrección anatómica, el dibujo preciso, la composición clara y los grandes temas de la tradición clásica. Frente a las corrientes más modernas de su tiempo, como el impresionismo, Bouguereau mantiene una pintura idealizada, técnica y narrativa.",
+      "display_image": {
+        "path": "textures/artwork_34d071c1640a80e8be03cf6330e1391d.png",
+        "width": 1725,
+        "height": 938,
+        "aspect_ratio": 1.839,
+        "mean_luminance": 94.5905
+      }
+    },
+    {
+      "id": "39a071c1640a804b95f5fb378f3fd957",
+      "object_name": "artwork_39a071c1640a804b95f5fb378f3fd957",
+      "route_order": 7,
+      "room_id": "sala-orfeo",
+      "title": "La cabeza de Orfeo",
+      "author": "Gustave Moreau",
+      "century": "XIX",
+      "styles": [
+        "Simbolismo"
+      ],
+      "deities": [],
+      "mortals": [
+        "Orfeo"
+      ],
+      "museum": "Musée d'Orsay París",
+      "review_markdown": "La cabeza de Orfeo (Gustave Moreau)\nXIX, Simbolismo (Musée d'Orsay, París)\n\nRepresenta a Orfeo después de haber sido despedazado por las ménades, quienes castigaron su rechazo tras la muerte de Eurídice. Según el mito, Orfeo, hijo de la musa Calíope y célebre por una música capaz de conmover a animales, árboles, piedras y dioses, fue despedazado por las ménades tracias tras rechazarlas. Moreau no pinta el descuartizamiento, ni el furor de las ménades, ni la violencia del instante. Elige el después: el silencio que queda cuando la música ha sido destruida.\n\nLa cabeza descansa sobre la lira como si ambos objetos formaran un único relicario. Orfeo ya no toca el instrumento: es el instrumento quien sostiene a Orfeo. La lira aparece como símbolo de una identidad que sobrevive al cuerpo. La muerte ha separado la cabeza del resto, pero no ha conseguido separar al poeta de su arte.\n\nLa composición es vertical, con la mujer ocupando el centro visual, aunque ligeramente desplazada hacia la izquierda. Su figura se impone como eje de la escena, envuelta en un contrapposto suave. El perfil griego, inclinado hacia la cabeza de Orfeo, concentra toda la emoción del cuadro. La línea de tensión nace en su mirada descendente y cae directamente sobre el rostro muerto del poeta.\n\nLa mano izquierda, apoyada sobre la lira, no agarra con fuerza, sino que sostiene con una especie de cuidado ritual. Los dedos se posan sobre el instrumento como si tocaran algo sagrado, no un cadáver. No es una musa, no es una ménade, no es diosa, pero actúa como guardiana del último fragmento de Orfeo.\n\nEl peso visual del lado izquierdo, que incluye la figura central y el promontorio rocoso oscuro, es contrapesado por la apertura luminosa del cielo en el tercio derecho.\n\nEl horizonte se sitúa a una altura media, ni alto ni bajo, lo cual permite que el paisaje del fondo, esas aguas muertas y montañas brumosas de aire casi leonardesco, son una de las notas más singulares del cuadro.\n\nPaleta de ocres, marrones, verdes oscuros y rojos apagados, sin contrastes fuertes ni colores brillantes. Esta gama crea una atmósfera triste y contenida. Orfeo aparece más pálido, casi como una figura de mármol, lo que subraya su condición de muerto.\n\nEn la esquina inferior derecha aparecen dos tortugas. Su presencia puede relacionarse con el origen mítico de la lira, cuyo primer modelo lo creó el dios Hermes con un caparazón de tortuga.\n\n**Gustave Moreau (1826-1898).** Se formó en la tradición académica francesa y estudió a los grandes maestros del Renacimiento durante sus viajes por Italia. Su estilo combina el dibujo preciso, el gusto por la ornamentación y una interpretación imaginativa de los mitos. Sus obras no buscan narrar una historia, sino crear imágenes cargadas de simbolismo.\n\nGustave Moreau pertenece al Simbolismo francés, aunque su obra nace también del romanticismo tardío, del gusto por lo arcaico y de una imaginación profundamente literaria. Frente al academicismo más narrativo, Moreau no cuenta el mito de forma directa: lo condensa en una imagen inmóvil, cargada de signos.",
+      "display_image": {
+        "path": "textures/artwork_39a071c1640a804b95f5fb378f3fd957.png",
+        "width": 584,
+        "height": 931,
+        "aspect_ratio": 0.6273,
+        "mean_luminance": 70.6283
+      }
+    },
+    {
+      "id": "bb6e6f8eb77a4d418a5a0fa2290774d9",
+      "object_name": "artwork_bb6e6f8eb77a4d418a5a0fa2290774d9",
+      "route_order": 8,
+      "room_id": "sala-orfeo",
+      "title": "La muerte de Orfeo",
+      "author": "Émile Jean Baptiste Philippe Bin",
+      "century": "XIX",
+      "styles": [
+        "Academicismo"
+      ],
+      "deities": [],
+      "mortals": [
+        "Orfeo"
+      ],
+      "museum": "Colección privada",
+      "review_markdown": "La muerte de Orfeo (Émile Jean Baptiste Philippe Bin)\nXIX, Academicismo (Colección privada)\n\nOrfeo, después de perder a su esposa Eurídice, a la que no pudo rescatar del inframundo, rechazó a todas las mujeres. Las ménades, seguidoras de Dioniso, se enojan por este rechazo y despedazan a Orfeo.\n\nComposición diagonal, con las líneas de tensión de las miradas de las ménades apuntando a Orfeo, que atrae la atención del espectador, con un escorzo que captura el sufrimiento y desesperación del momento. El autor de la escuela Academicista también está influenciado por el Romanticismo.\n\n\nComposición diagonal, con las líneas de tensión de las miradas de las ménades apuntando a Orfeo, que atrae la atención del espectador, con un escorzo que captura el sufrimiento y desesperación del momento. El autor de la escuela Academicista también está influenciado por el Romanticismo.",
+      "display_image": {
+        "path": "textures/artwork_bb6e6f8eb77a4d418a5a0fa2290774d9.png",
+        "width": 708,
+        "height": 870,
+        "aspect_ratio": 0.8138,
+        "mean_luminance": 108.1667
+      }
+    }
+  ]
+}

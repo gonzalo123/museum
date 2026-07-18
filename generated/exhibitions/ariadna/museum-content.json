@@ -1,0 +1,273 @@
+{
+  "schema_version": "2.0",
+  "exhibition_slug": "ariadna",
+  "plan_version": 1,
+  "title": "El hilo de Ariadna: abandono, laberinto y destino femenino",
+  "thesis": "En el arte del siglo XIX, Ariadna se convierte en el arquetipo de la mujer abandonada tras haber salvado al héroe con su ingenio y su hilo. Esta exposición sitúa las representaciones directas de su abandono en Naxos junto al trasfondo mítico cretense que lo hizo posible, y las pone después en diálogo con otras heroínas —Medea, Penélope, Andrómeda— que comparten con ella los motivos de la espera, la traición amorosa y el rescate, trazando una red de significados sobre la vulnerabilidad y el destino femenino en el imaginario académico y prerrafaelita.",
+  "entrance_room_id": "sala-1",
+  "rooms": [
+    {
+      "id": "sala-1",
+      "title": "Ariadna en Naxos: el abandono y el laberinto"
+    },
+    {
+      "id": "sala-2",
+      "title": "Ecos de Ariadna: espera, traición y rescate"
+    }
+  ],
+  "connection_id": "conn-1",
+  "route": [
+    {
+      "order": 1,
+      "room_id": "sala-1",
+      "artwork_id": "146071c1640a80febbb2d6c3c72abd64",
+      "object_name": "artwork_146071c1640a80febbb2d6c3c72abd64"
+    },
+    {
+      "order": 2,
+      "room_id": "sala-1",
+      "artwork_id": "26c071c1640a80e4bd65fa93f44b9f75",
+      "object_name": "artwork_26c071c1640a80e4bd65fa93f44b9f75"
+    },
+    {
+      "order": 3,
+      "room_id": "sala-1",
+      "artwork_id": "204071c1640a80449efade6ace3f9dcf",
+      "object_name": "artwork_204071c1640a80449efade6ace3f9dcf"
+    },
+    {
+      "order": 4,
+      "room_id": "sala-1",
+      "artwork_id": "2c1071c1640a8062a955f0ac80791a2c",
+      "object_name": "artwork_2c1071c1640a8062a955f0ac80791a2c"
+    },
+    {
+      "order": 5,
+      "room_id": "sala-1",
+      "artwork_id": "2b3071c1640a806aa8e8d6f156e9512a",
+      "object_name": "artwork_2b3071c1640a806aa8e8d6f156e9512a"
+    },
+    {
+      "order": 6,
+      "room_id": "sala-2",
+      "artwork_id": "2ce071c1640a800e87c0c1a064cff192",
+      "object_name": "artwork_2ce071c1640a800e87c0c1a064cff192"
+    },
+    {
+      "order": 7,
+      "room_id": "sala-2",
+      "artwork_id": "ef9a8ca2ad6a47878e73985b4515eaea",
+      "object_name": "artwork_ef9a8ca2ad6a47878e73985b4515eaea"
+    },
+    {
+      "order": 8,
+      "room_id": "sala-2",
+      "artwork_id": "c445899a97c94e6a8f9c75488f4835bc",
+      "object_name": "artwork_c445899a97c94e6a8f9c75488f4835bc"
+    }
+  ],
+  "artworks": [
+    {
+      "id": "146071c1640a80febbb2d6c3c72abd64",
+      "object_name": "artwork_146071c1640a80febbb2d6c3c72abd64",
+      "route_order": 1,
+      "room_id": "sala-1",
+      "title": "Ariadna",
+      "author": "John Lavery",
+      "century": "XIX",
+      "styles": [
+        "Impresionismo"
+      ],
+      "deities": [],
+      "mortals": [
+        "Ariadna"
+      ],
+      "museum": "Colección privada",
+      "review_markdown": "Ariadna (John Lavery)\nSiglo XIX, Romanticismo (Colección privada)\n\nAriadna fue la hija del rey Minos de Creta, quien ayudó a Teseo a escapar del Laberinto después de matar al Minotauro. Sin embargo, Teseo la abandonó en la isla de Naxos. La pintura captura el momento de abandono.\n\nAriadna mirando hacia el mar, evoca la desesperación y la soledad de este instante.\n\nEl cuadro presenta a Ariadna de espaldas, en contrapposto, destacando su silueta desnuda envuelta en un velo translúcido. La figura está colocada cerca del centro, ligeramente descentrada hacia la derecha. El paisaje marino se extiende hacia el fondo representa el infinito, la separación y la incertidumbre del destino de Ariadna, mientras la figura ocupa un lugar destacado en el primer plano, representando el abandono.\n\nLa postura de Ariadna, con su brazo extendido hacia el mar y apuntando al barco de Teseo (fuera de plano), dirige la mirada del espectador hacia el horizonte, simbolizando su deseo y angustia. \n\nPaleta de colores dominada por tonos oscuros y azulados, que evocan la atmósfera melancólica del crepúsculo o el amanecer. Los colores contrastan suavemente con la piel de Ariadna, destacando su figura.\n\nJohn Lavery, con un estilo elegante y sofisticado, inició su carrera como asistente en un estudio fotográfico, lo que influyó en su predilección por los retratos. Estudió en la Academia Julian y en Grez-sur-Loing, donde pintó al aire libre bajo influencias del realismo y el impresionismo. Fue una figura clave de los Glasgow Boys, renovadores del arte escocés.",
+      "display_image": {
+        "path": "textures/artwork_146071c1640a80febbb2d6c3c72abd64.png",
+        "width": 741,
+        "height": 949,
+        "aspect_ratio": 0.7808,
+        "mean_luminance": 62.6354
+      }
+    },
+    {
+      "id": "26c071c1640a80e4bd65fa93f44b9f75",
+      "object_name": "artwork_26c071c1640a80e4bd65fa93f44b9f75",
+      "route_order": 2,
+      "room_id": "sala-1",
+      "title": "Ariadna",
+      "author": "Herbert James Draper",
+      "century": "XIX",
+      "styles": [
+        "Academicismo"
+      ],
+      "deities": [],
+      "mortals": [
+        "Ariadna"
+      ],
+      "museum": "Colección privada",
+      "review_markdown": "Ariadna (Herbert James Draper)\nXIX, Academicismo. (Colección privada)\n\nRepresenta a Ariadna abandonada después de haber ayudado a Teseo a escapar del laberinto. Ariadna le proporcionó el hilo que le permitió salir del laberinto tras matar al Minotauro. Teseo le prometió matrimonio y la llevó consigo, pero la abandonó cruelmente en la isla de Naxos mientras dormía.\n\nLa figura erguida de Ariadna establece una fuerte vertical que organiza el cuadro y contrasta con la horizontal adintelada del brazo derecho, que corta el espacio apuntando al barco de Teseo fuera de plano. Este brazo contrasta con el brazo izquierdo tensado y contraído sobre el pecho que intensifica la sensación de angustia contenida.\n\nEl horizonte alto comprime el espacio y convierte la roca del primer término en contrapeso visual y sustento ante el caos emocional, en un espacio negativo sutil pero efectivo.\n\nEl vestido rojo intenso simboliza pasión, amor traicionado y vitalidad herida y contrasta con la túnica blanca que flota como un velo etéreo, representando pureza e inocencia perdida. Una túnica blanca que drapea con él e indica la dirección de este.\n\nPaleta de tonos carne cálidos y dorados, blancos translúcidos, rojos intensos en la prenda inferior y un fondo marino oscuro, con verdes azulados y marrones profundos.\n\nEl contraste entre la piel iluminada y el fondo oscuro produce un efecto de claroscuro que realza la presencia física de Ariadna, monopolizando el espacio positivo.\n\nHerbert James Draper (1863-1920) nació en Londres, Inglaterra, en una familia modesta. Influenciado por viajes a París (donde estudió con Lefebvre) y Roma, desarrolló un estilo que fusionaba clasicismo con romanticismo.\n\nDraper pertenece al neoclasicismo victoriano tardío, una extensión del academicismo británico influido por los prerrafaelitas. Esta escuela se define por la idealización de formas clásicas, atención al detalle narrativo y temas mitológicos, con énfasis en la belleza femenina y el drama emocional.",
+      "display_image": {
+        "path": "textures/artwork_26c071c1640a80e4bd65fa93f44b9f75.png",
+        "width": 705,
+        "height": 934,
+        "aspect_ratio": 0.7548,
+        "mean_luminance": 80.1837
+      }
+    },
+    {
+      "id": "204071c1640a80449efade6ace3f9dcf",
+      "object_name": "artwork_204071c1640a80449efade6ace3f9dcf",
+      "route_order": 3,
+      "room_id": "sala-1",
+      "title": "Ariadna en Naxos",
+      "author": "Evelyn De Morgan",
+      "century": "XIX",
+      "styles": [
+        "Prerrafaelismo"
+      ],
+      "deities": [],
+      "mortals": [
+        "Ariadna"
+      ],
+      "museum": "De Morgan Centre Londres",
+      "review_markdown": "Ariadna en Naxos (Evelyn de Morgan)\nSiglo XIX, Prerrafaelismo (De Morgan Collection, London)\n\nRepresenta a Ariadna, hija del rey Minos, quien ayuda a Teseo a escapar del laberinto tras matar al Minotauro, pero luego es abandonada por este en la isla de Naxos. Ariadna es el arquetipo universal de la mujer abandonada.\nComposición en \"L\", con Ariadna, sentada en la playa, formando la base horizontal y extendiéndose hacia la derecha.\n\nEl horizonte medio divide la composición equilibradamente, mientras que la horizontalidad del suelo donde se sustenta Ariadna transmite una sensación de calma y estabilidad contrastando con su estado emocional. La figura femenina ocupa el centro del lienzo, rompiendo con la tradición iconográfica que solían mostrar estas obras con el barco de Teseo alejándose en la distancia.\n\nLa posición de la cabeza de Ariadna y la línea de tensión de su mirada generan una diagonal poderosa que rompe dramáticamente con las líneas adinteladas, verticales y horizontales, dominantes en la obra. La playa a la derecha, junto con las formaciones rocosas, establecen un contrapeso visual que se alinea con el punto de fuga creado por la dirección de su mirada. La posición de la mano izquierda, que descansa sutilmente, añade un elemento de vulnerabilidad y resignación a la composición.\n\nPaleta de azules fríos para el cielo y el mar crean una atmósfera serena y melancólica, mientras que los ocres y dorados de la playa y las rocas aportan calidez. El rojo del vestido de Ariadna es el punto focal, simbolizando su pasión y sufrimiento, y destacándose contra el fondo más apagado.\n\nEl cabello pelirrojo de Ariadna, característico de los prerrafaelitas, añade un toque distintivo y refuerza su presencia visual.\n\nEvelyn De Morgan (1855-1919), perteneciente a la segunda generación del movimiento prerrafaelita, fue una pintora inglesa asociada a este movimiento conocida por sus obras mitológicas y alegóricas. Nacida en Londres en una familia acomodada, estudió en la Slade School of Fine Art, una institución pionera en aceptar mujeres.\n\nEl movimiento prerrafaelita, también conocido como la Hermandad Prerrafaelita, surgió en Inglaterra en 1848, fundado por un grupo de jóvenes artistas entre los que destacaban William Holman Hunt, John Everett Millais y Dante Gabriel Rossetti. Rebelándose contra el arte académico promovido por la Royal Academy, que consideraban mecánico y artificial, los prerrafaelitas buscaban inspiración en el arte italiano anterior a Rafael, admirando su detallismo, sinceridad y colores vibrantes.",
+      "display_image": {
+        "path": "textures/artwork_204071c1640a80449efade6ace3f9dcf.png",
+        "width": 2000,
+        "height": 1181,
+        "aspect_ratio": 1.6935,
+        "mean_luminance": 145.6756
+      }
+    },
+    {
+      "id": "2c1071c1640a8062a955f0ac80791a2c",
+      "object_name": "artwork_2c1071c1640a8062a955f0ac80791a2c",
+      "route_order": 4,
+      "room_id": "sala-1",
+      "title": "Pasífae y el Toro",
+      "author": "Gustave Moreau",
+      "century": "XIX",
+      "styles": [
+        "Simbolismo"
+      ],
+      "deities": [],
+      "mortals": [
+        "Pasífae"
+      ],
+      "museum": null,
+      "review_markdown": "Pasífae y el Toro (Gustave Moreau)\nXIX, Simbolismo (Museo Moreau, París) \n\nRepresenta a Pasífae, esposa del rey Minos de Creta, quien fue maldecida por Afrodita con una pasión incontrolable hacia un toro enviado por Poseidón. Este castigo respondía al incumplimiento de Minos de sacrificar el magnífico animal. Para consumar su deseo, Pasífae solicitó al artesano Dédalo que construyera una vaca de madera hueca donde ella pudiera ocultarse. De esta unión nacería el Minotauro, criatura con cuerpo de hombre y cabeza de toro que quedaría encerrado en el laberinto.\n\nEl mito de Pasífae representa uno de los relatos más transgresores de la mitología griega, explorando temas como la hybris (la desmesura), el deseo prohibido y las consecuencias de desafiar a los dioses.\n\nLa figura de Pasífae domina el primer plano. Con su piel nacarada se desprende de un vestido rojo intenso, símbolo universal de la pasión y el deseo. Al dejar caer la tela, Pasífae se despoja de su estatus real y de las convenciones sociales, entregándose a su destino instintivo. Detrás de ella, el toro aparece en una pose hierática. No es un animal furioso, sino una presencia inmóvil. Esta inmovilidad genera una fuerte carga sexual contenida, la calma antes de la unión. La oposición de contrarios (mujer y bestia, civilización y naturaleza), algo tan característico en el pensamiento clásico.\n\nLa composición destaca por su equilibrio horizontal. Moreau desplaza el espacio positivo hacia la izquierda, enmarcado en una masa arbórea densa que crea un escenario íntimo. Este peso visual haría caer la composición hacia la izquierda, creando inestabilidad, pero el artista muestra: el sol del atardecer, situado cercano al horizonte en el lado derecho que actúa de contrapeso perfecto.\n\nEl perfil griego de Pasífae evidencia la formación académica de Moreau. Sin embargo, la distorsión sutil de ciertas anatomías revela su voluntad de trascender el mero naturalismo en favor de una expresividad simbólica.\n\nMoreau hace uso del sfumato (difuminado suave de los contornos) que envuelve la escena en una atmósfera brumosa, intemporal y onírica.\n\nMoreau utiliza su característica paleta de joyero: ocres dorados, verdes profundos, y azules.\n\nGustave Moreau (1826–1898): Fue un pintor francés que vivió casi como un ermitaño en París, dedicado obsesivamente a su arte. Fue profesor de artistas revolucionarios como Henri Matisse y Georges Rouault. Su vida estuvo marcada por una profunda erudición y una imaginación desbordante.\n\nMoreau es el padre del Simbolismo pictórico. Esta escuela creía que el arte debía representar ideas absolutas utilizando imágenes metafóricas. Rechazaban la representación de la vida cotidiana en favor de lo mitológico, lo bíblico y lo onírico.",
+      "display_image": {
+        "path": "textures/artwork_2c1071c1640a8062a955f0ac80791a2c.png",
+        "width": 1249,
+        "height": 634,
+        "aspect_ratio": 1.97,
+        "mean_luminance": 117.7949
+      }
+    },
+    {
+      "id": "2b3071c1640a806aa8e8d6f156e9512a",
+      "object_name": "artwork_2b3071c1640a806aa8e8d6f156e9512a",
+      "route_order": 5,
+      "room_id": "sala-1",
+      "title": "Medea con la urna",
+      "author": "Anselm Feuerbach",
+      "century": "XIX",
+      "styles": [
+        "Clasicismo alemán",
+        "Neoclasicismo"
+      ],
+      "deities": [],
+      "mortals": [
+        "Medea"
+      ],
+      "museum": "Colección privada",
+      "review_markdown": "Medea con la urna (Anselm Feuerbach)\nXIX, Clasicismo alemán. (Colección privada)\n\nRepresenta a Medea, la princesa hechicera que ayudó a Jasón a conseguir el vellocino de oro y fue luego traicionada cuando él decidió abandonarla por otra mujer. Desolada y aislada en tierra extranjera, se enfrenta al desgarrador conflicto entre su amor perdido y la furia del abandono. Aquí Medea no es una poderosa maga sino simplemente una mujer destrozada, sumida en la desesperación, desesperación que le hará matar a sus hijos para vengarse de Jasón.\n\nMedea ocupa la totalidad del espacio positivo derecho, situándose aproximadamente en el tercio derecho del lienzo.\n\nEl ánfora situada a la izquierda, en el espacio negativo, actúa de contrapeso visual que sustenta la composición. Sin él, el peso de la figura femenina provocaría un desequilibrio que haría caer visualmente la imagen hacia ese lado.\n\nLa diagonal que desciende desde la urna decorada hasta el rostro de Medea conecta el mundo del mito con la realidad del dolor. Otra línea de tensión, más pronunciada, desciende desde la cabeza hasta el brazo izquierdo extendido, prolongándose imaginariamente fuera de plano hacia un punto de fuga indefinido que sugiere el abismo, la nada.\n\nLa mirada de Medea, perdida y descendente no apunta a ningún lado, se pierde en el vacío, reforzando la sensación de aislamiento y desconexión con la realidad.\nEl brazo derecho, sujetando la cabeza con la mano caída en un gesto arquetípico de desesperación y melancolía, añade una curva suave que contrasta con la rigidez adintelada de la pose de Medea. La pata de la silla, con su curva sinuosa, actúa como un eco de la postura de Medea.\n\nPaleta terrosa de tonos apagados que crea una atmósfera de luto y contención emocional. Los colores fríos en las sombras contrastan con toques cálidos en el rostro y el drapeado del vestido. La luz incide desde arriba sobre su rostro, generando ligeros claroscuros que modelan los volúmenes con sutileza y generando profundidad.\n\nAnselm Feuerbach (1829-1880) nació en Speyer, Alemania, en el seno de una familia de destacados intelectuales.\n\nFeuerbach pertenece a la corriente del idealismo clásico alemán (o clasicismo alemán), también conocida como \"deutschrömer\" (alemanes romanos), un movimiento que floreció a mediados del siglo XIX entre artistas germánicos residentes en Italia.",
+      "display_image": {
+        "path": "textures/artwork_2b3071c1640a806aa8e8d6f156e9512a.png",
+        "width": 533,
+        "height": 841,
+        "aspect_ratio": 0.6338,
+        "mean_luminance": 63.8763
+      }
+    },
+    {
+      "id": "2ce071c1640a800e87c0c1a064cff192",
+      "object_name": "artwork_2ce071c1640a800e87c0c1a064cff192",
+      "route_order": 6,
+      "room_id": "sala-2",
+      "title": "Penélope",
+      "author": "Anthony Frederick Augustus Sandys",
+      "century": "XIX",
+      "styles": [
+        "romanticismo"
+      ],
+      "deities": [],
+      "mortals": [
+        "Penélope"
+      ],
+      "museum": "Colección privada",
+      "review_markdown": "Penélope (Anthony Frederick Augustus Sandys)\nXIX, Prerrafaelismo. (Colección privada)\n\nRepresenta a Penélope, la esposa de Odiseo que esperó diez años el regreso de su marido, al que todos daban por muerto, tras la guerra de Troya. Sandys no representa un episodio narrativo concreto, sino un estado emocional: la espera, la fidelidad y la melancolía. Penélope no actúa, sino que vigila, escucha y proyecta su deseo.\n\nLa ley de la mirada gobierna la lectura y convierte el vacío exterior en protagonista. La cabeza muestra el perfil griego, con nariz recta, frente continua, contorno nítido. La diagonal ascendente del cuello (impulso, elevación, alerta) organiza la energía interna de la figura, pero queda interceptada por la horizontalidad de la mirada, que actúa como corte óptico manteniendo la tensión.\n\nLa delicadeza del peinado y el tocado blanco subrayan una castidad ceremonial: un blanco que no ilumina el espacio, pero sí define el estatuto moral del personaje. Penélope como el arquetipo de la buena esposa.\n\nEl drapeado del vestido en el brazo izquierdo introduce una segunda línea de tensión vertical descendente. Una caída que funciona como barrera psicológica y refuerza la idea de contención. Una barrera que no es absoluta ya que la mirada la atraviesa y rompe. El peso de la composición caería hacia la izquierda, pero la mirada hace de contrapeso visual.\n\nEl espacio positivo lo ocupa casi por completo la masa del perfil y los hombros. El fondo, deliberadamente neutro, reduce el espacio negativo a una mera atmósfera, eliminando cualquier anécdota para que nada compita con la tensión emocional del rostro.\n\nPaleta de colores en amarillos y ocres suaves, evocando la calidez de un atardecer mediterráneo o el pergamino antiguo, con toques sutiles de rosáceo en la oreja y el pómulo que simbolizan vulnerabilidad emocional, rubor de juventud o el fuego interior. Esto crea una atmósfera etérea y nostálgica, típica del Prerrafaelismo. La luz incide desde la izquierda, iluminando el cuello y creando claroscuros en los ojos que refuerzan el sentimiento de profundidad psicológica, destacando sombras suaves que acentúan la melancolía.\n\nAnthony Frederick Augustus Sandys (1829-1904), nacido en Norwich, Inglaterra, fue un pintor, ilustrador y dibujante británico. En 1851 se mudó a Londres, exhibiendo en la Royal Academy y asociándose con los Prerrafaelitas, especialmente Dante Gabriel Rossetti, con quien vivió entre 1866 y 1867.\n\nSandys suele describirse como un artista cercano o asociado a los prerrafaelitas, más que como un miembro del núcleo original. Se le asocia a lo denominado como Prerrafaelismo tardío.\n\nEl Prerrafaelismo defendió una vuelta a la nitidez, al detalle y a la sinceridad visual anteriores a los academicismos posteriores a Rafael, pero también una rehabilitación del mito y la literatura como territorios para pensar la moral, el deseo y la identidad.",
+      "display_image": {
+        "path": "textures/artwork_2ce071c1640a800e87c0c1a064cff192.png",
+        "width": 807,
+        "height": 934,
+        "aspect_ratio": 0.864,
+        "mean_luminance": 149.0228
+      }
+    },
+    {
+      "id": "ef9a8ca2ad6a47878e73985b4515eaea",
+      "object_name": "artwork_ef9a8ca2ad6a47878e73985b4515eaea",
+      "route_order": 7,
+      "room_id": "sala-2",
+      "title": "Medea",
+      "author": "Henri Klagmann",
+      "century": "XIX",
+      "styles": [
+        "Academicismo"
+      ],
+      "deities": [],
+      "mortals": [
+        "Medea"
+      ],
+      "museum": "Museo de Bellas Artes de Nancy",
+      "review_markdown": "Medea (Henri Klagmann)\nXIX, Academicismo (Museo de Bellas Artes de Nancy, Francia)\n\nRepresenta a Medea, hija de Eetes, rey de la Cólquida, junto a sus dos hijos de su matrimonio con Jasón. Medea, traicionada por Jasón, decide cometer la más vil venganza: matar a sus hijos para castigar a Jasón.\n\nComposición en L, con Medea blandiendo un puñal en un lado, con su cuerpo llevando la tensión horizontalmente hacia los niños, quienes yacen en el suelo, extendiendo el dramatismo a través de la escena. El pintor, de la escuela academicista, muestra el dilema de Medea ante su cruel venganza.",
+      "display_image": {
+        "path": "textures/artwork_ef9a8ca2ad6a47878e73985b4515eaea.png",
+        "width": 711,
+        "height": 945,
+        "aspect_ratio": 0.7524,
+        "mean_luminance": 49.7281
+      }
+    },
+    {
+      "id": "c445899a97c94e6a8f9c75488f4835bc",
+      "object_name": "artwork_c445899a97c94e6a8f9c75488f4835bc",
+      "route_order": 8,
+      "room_id": "sala-2",
+      "title": "Perseo y Andrómeda",
+      "author": "Frederic Leighton",
+      "century": "XIX",
+      "styles": [
+        "Prerrafaelismo"
+      ],
+      "deities": [],
+      "mortals": [
+        "Andrómeda",
+        "Perseo"
+      ],
+      "museum": "Walker Art Gallery Liverpool",
+      "review_markdown": "Perseo y Andrómeda (Frederic Leighton) \nXIX, Prerrafaelismo (Walker Art Gallery, Liverpool)\n\nPerseo que se dispone a rescatar a Andrómeda, atada a unas rocas como víctima para un monstruo marino como castigo por el delito de vanidad de madre Casiopea, que se creyó más bella que las ninfas marinas.\n\nComposición dinámica con Andrómeda, en un escorzo que muestra el sufrimiento, rodeada por el monstruo marino, mientras que Perseo se encuentra en un plano secundario, generando una jerarquía. La obra refleja el último estilo de Leighton con ritmos lineales sofisticados y contrastes visuales.",
+      "display_image": {
+        "path": "textures/artwork_c445899a97c94e6a8f9c75488f4835bc.png",
+        "width": 510,
+        "height": 951,
+        "aspect_ratio": 0.5363,
+        "mean_luminance": 105.3642
+      }
+    }
+  ]
+}

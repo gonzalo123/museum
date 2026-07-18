@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "exhibition_slug": "ariadna",
+  "plan_version": 1,
+  "title": "El hilo de Ariadna: abandono, laberinto y destino femenino",
+  "thesis": "En el arte del siglo XIX, Ariadna se convierte en el arquetipo de la mujer abandonada tras haber salvado al héroe con su ingenio y su hilo. Esta exposición sitúa las representaciones directas de su abandono en Naxos junto al trasfondo mítico cretense que lo hizo posible, y las pone después en diálogo con otras heroínas —Medea, Penélope, Andrómeda— que comparten con ella los motivos de la espera, la traición amorosa y el rescate, trazando una red de significados sobre la vulnerabilidad y el destino femenino en el imaginario académico y prerrafaelita.",
+  "room_ids": [
+    "sala-1",
+    "sala-2"
+  ],
+  "artwork_ids": [
+    "146071c1640a80febbb2d6c3c72abd64",
+    "26c071c1640a80e4bd65fa93f44b9f75",
+    "204071c1640a80449efade6ace3f9dcf",
+    "2c1071c1640a8062a955f0ac80791a2c",
+    "2b3071c1640a806aa8e8d6f156e9512a",
+    "2ce071c1640a800e87c0c1a064cff192",
+    "ef9a8ca2ad6a47878e73985b4515eaea",
+    "c445899a97c94e6a8f9c75488f4835bc"
+  ],
+  "semantic_scene_sha256": "361037bf1b4634d6055d5436a46e3866e9beb5f600e60103ba35264564745e1b",
+  "scene": {
+    "path": "museum.glb",
+    "size": 16327888,
+    "sha256": "83142312cb07b2002af6bc381885450c29dac3d9f8161a7ed69857a5eea15e01"
+  },
+  "content": {
+    "path": "museum-content.json",
+    "size": 23561,
+    "sha256": "5e3cd5d5a2c78ea9b7b765631d002861934175470dd2f09f2c912657f69d5798"
+  },
+  "report": {
+    "path": "complete-build-report.json",
+    "size": 2463,
+    "sha256": "3d4b46386970b9a6091d4639884a0105c14dd3c315c8d074c254baf4834f7347"
+  },
+  "cover": {
+    "path": "cover.png",
+    "size": 1211622,
+    "sha256": "af38f88334eafe7561caf5cb3c7001350129c21933c4566fc5796c4978713f51"
+  },
+  "localizations": {
+    "en": {
+      "path": "museum-content.en.json",
+      "size": 18242,
+      "sha256": "d824cf2014380f2b04bd3f0f089e3034849db739461a98e3a2b0c72860c6ebbe"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "exhibition_slug": "ninfas",
+  "plan_version": 2,
+  "title": "Ninfas: del cuerpo observado a la agencia colectiva",
+  "thesis": "La exposición traza un recorrido desde la ninfa como cuerpo aislado, sorprendido y contemplado por una mirada externa, hasta la ninfa como sujeto que actúa en grupo, seduce, protege, cerca o consuela colectivamente. El desenlace, con las Oceánides de Doré acompañando a Prometeo, cierra el relato en una ambigüedad deliberada entre el deseo, el peligro y la resistencia compartida.",
+  "room_ids": [
+    "bodies-of-nature",
+    "desire-and-response"
+  ],
+  "artwork_ids": [
+    "242071c1640a803bba34c7829e4cb2d7",
+    "53be594f9baa45aeaed520524097bcd4",
+    "34c071c1640a8075ae37fb25cf8e6c73",
+    "2eb071c1640a80b1acfcca4b11bd756b",
+    "15b071c1640a80babb88e94d9622e2fc",
+    "f6a1f95c4a144aa893febcc1f365ef4f",
+    "24a071c1640a809cbd72ef7b265147af",
+    "314071c1640a802e8db1eea183048bdc"
+  ],
+  "semantic_scene_sha256": "43c2bcde506c0b4e220ddb6aed207d42db6fdbb282241defa627a7614c6cebb4",
+  "scene": {
+    "path": "museum.glb",
+    "size": 17765060,
+    "sha256": "35dab88a4be566ec97d195a5f3645e3bf267b5a2eeea27e774d97ca3708d5d49"
+  },
+  "content": {
+    "path": "museum-content.json",
+    "size": 28996,
+    "sha256": "c6a4cf8cc5c67917a8606da9b24851cc0010b632e24fa7c9c7d054f2f35e6256"
+  },
+  "report": {
+    "path": "complete-build-report.json",
+    "size": 2462,
+    "sha256": "1c8928429cf503309b1a2721b6c5b1935fb8fd4adaf2b4f71e27aa109cb013e3"
+  },
+  "cover": {
+    "path": "cover.png",
+    "size": 660578,
+    "sha256": "7f2b464f485452a166f841d58f94c86f91898e2bab26604eb4ea82846f666923"
+  },
+  "localizations": {
+    "en": {
+      "path": "museum-content.en.json",
+      "size": 22712,
+      "sha256": "87dc728d4ffa777a5cc4157c1325d7a08c0820c6e1fef26e18fc8d8ff7a58e14"
+    }
+  }
+}
