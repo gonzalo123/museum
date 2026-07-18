@@ -13,6 +13,32 @@
           "content_path": "exhibitions/ninfas/locales/en.json"
         }
       }
+    },
+    {
+      "slug": "ariadna",
+      "status": "published",
+      "summary": "Un recorrido en dos salas por la figura de Ariadna abandonada en Naxos y su resonancia en otras heroínas del siglo XIX unidas por la espera, la traición y el destino femenino.",
+      "plan_path": "output/plans/ariadna/revisions/museum-plan.v0001.json",
+      "cover_source": "exhibitions/ariadna/cover.png",
+      "localizations": {
+        "en": {
+          "summary": "A two-room journey through Ariadne, abandoned on Naxos, and her resonance in other 19th-century heroines bound by waiting, betrayal, and women's fate.",
+          "content_path": "exhibitions/ariadna/locales/en.json"
+        }
+      }
+    },
+    {
+      "slug": "menades",
+      "status": "published",
+      "summary": "Un recorrido por el éxtasis dionisíaco y su reverso trágico: del frenesí ritual de las ménades al desmembramiento de Orfeo, según la pintura del siglo XIX.",
+      "plan_path": "output/plans/menades/revisions/museum-plan.v0001.json",
+      "cover_source": "exhibitions/menades/cover.png",
+      "localizations": {
+        "en": {
+          "summary": "A journey through Dionysian ecstasy and its tragic reverse: from the maenads' ritual frenzy to the dismemberment of Orpheus, in 19th-century painting.",
+          "content_path": "exhibitions/menades/locales/en.json"
+        }
+      }
     }
   ]
 }

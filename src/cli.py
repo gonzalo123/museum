@@ -7,7 +7,7 @@ import shlex
 import sys
 from collections.abc import Sequence
 from pathlib import Path
-from typing import cast
+from typing import Literal, cast
 
 from pydantic import ValidationError
 
@@ -34,6 +34,11 @@ from curator.nymphs import CANONICAL_REQUEST, NymphExhibitionError
 from exhibitions.build import (
     build_registered_exhibition,
     validate_registered_exhibitions,
+)
+from exhibitions.delete import (
+    delete_exhibition,
+    list_registered_exhibitions,
+    set_exhibition_status,
 )
 from exhibitions.errors import ExhibitionError
 from exhibitions.publish import publish_exhibitions
@@ -372,6 +377,39 @@ def build_parser(configuration: Settings | None = None) -> argparse.ArgumentPars
     )
     exhibitions_publish.add_argument(
         "--public-root", type=Path, default=configured.exhibition_public_root
+    )
+    exhibitions_list = exhibition_subparsers.add_parser(
+        "list", help="List every registered exhibition."
+    )
+    exhibitions_list.add_argument(
+        "--registry", type=Path, default=configured.exhibition_registry_path
+    )
+    exhibitions_delete = exhibition_subparsers.add_parser(
+        "delete", help="Delete one exhibition and every generated artifact."
+    )
+    exhibitions_delete.add_argument("--slug", required=True)
+    exhibitions_delete.add_argument(
+        "--registry", type=Path, default=configured.exhibition_registry_path
+    )
+    exhibitions_delete.add_argument(
+        "--output-root", type=Path, default=configured.exhibition_output_root
+    )
+    exhibitions_delete.add_argument(
+        "--public-root", type=Path, default=configured.exhibition_public_root
+    )
+    exhibitions_delete.add_argument(
+        "--proposal-root", type=Path, default=configured.proposal_output_root
+    )
+    exhibitions_delete.add_argument(
+        "--yes", action="store_true", help="Perform the deletion instead of previewing it."
+    )
+    exhibitions_set_status = exhibition_subparsers.add_parser(
+        "set-status", help="Flip one exhibition's draft/published status."
+    )
+    exhibitions_set_status.add_argument("--slug", required=True)
+    exhibitions_set_status.add_argument("--status", required=True, choices=("draft", "published"))
+    exhibitions_set_status.add_argument(
+        "--registry", type=Path, default=configured.exhibition_registry_path
     )
     exhibitions_discover = exhibition_subparsers.add_parser(
         "discover", help="Research the catalog with Bedrock and propose a new exhibition."
@@ -968,6 +1006,40 @@ def _run_exhibitions(arguments: argparse.Namespace) -> int:
                 public_root=cast(Path, arguments.public_root),
             )
             print(f"Published {len(public_registry.exhibitions)} exhibition(s).")
+            return 0
+        if command == "list":
+            definitions = list_registered_exhibitions(registry_path)
+            if not definitions:
+                print("No exhibitions are registered.")
+            for definition in definitions:
+                print(f"{definition.slug}\t{definition.status}\t{definition.summary}")
+            return 0
+        if command == "delete":
+            deletion = delete_exhibition(
+                registry_path,
+                cast(str, arguments.slug),
+                output_root=cast(Path, arguments.output_root),
+                public_root=cast(Path, arguments.public_root),
+                proposal_output_root=cast(Path, arguments.proposal_root),
+                dry_run=not cast(bool, arguments.yes),
+            )
+            if deletion.dry_run:
+                print(f"Dry run: would delete exhibition {deletion.slug} and remove:")
+                for path in deletion.removed_paths:
+                    print(f"- {path}")
+                print("Re-run with --yes to delete.")
+            else:
+                print(f"Deleted exhibition {deletion.slug}. Removed:")
+                for path in deletion.removed_paths:
+                    print(f"- {path}")
+            return 0
+        if command == "set-status":
+            updated = set_exhibition_status(
+                registry_path,
+                cast(str, arguments.slug),
+                cast(Literal["draft", "published"], arguments.status),
+            )
+            print(f"{updated.slug} is now {updated.status}.")
             return 0
 
         authoring_registry = load_authoring_registry(registry_path)

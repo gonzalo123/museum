@@ -23,7 +23,7 @@ from settings import DEFAULT_SETTINGS
 
 DEFAULT_SLICE_OUTPUT = DEFAULT_SETTINGS.blender_slice_output_path
 DEFAULT_TIMEOUT_SECONDS = DEFAULT_SETTINGS.blender_timeout_seconds
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 BLENDER_ENTRYPOINT = PROJECT_ROOT / "scripts" / "blender_entrypoint.py"
 
 

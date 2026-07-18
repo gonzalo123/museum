@@ -429,6 +429,15 @@ def _generate_research(
             response.content, allowed=allowed, expected_count=constraints.candidate_count
         )
         logger.info("research: intento %d resultado=%s", number, outcome)
+        if research is None:
+            for issue in issues:
+                logger.warning(
+                    "research intento %d: %s%s %s",
+                    number,
+                    issue.code,
+                    f" ({issue.location})" if issue.location else "",
+                    issue.message,
+                )
         attempts.append(
             DiscoveryAttempt(
                 stage="research",
@@ -509,6 +518,16 @@ def _generate_proposal(
             prior=prior,
         )
         logger.info("%s: intento %d resultado=%s", stage, number, outcome)
+        if proposed is None:
+            for issue in issues:
+                logger.warning(
+                    "%s intento %d: %s%s %s",
+                    stage,
+                    number,
+                    issue.code,
+                    f" ({issue.location})" if issue.location else "",
+                    issue.message,
+                )
         attempts.append(
             DiscoveryAttempt(
                 stage=stage,

@@ -31,25 +31,29 @@ def test_bedrock_adapter_translates_strict_request() -> None:
         def converse(self, **kwargs: object) -> object:
             captured.update(kwargs)
             return {
-                "output": {"message": {"content": [{"text": '{"ok":true}'}]}},
-                "stopReason": "end_turn",
+                "output": {
+                    "message": {
+                        "content": [{"toolUse": {"name": "emit_result", "input": {"ok": True}}}]
+                    }
+                },
+                "stopReason": "tool_use",
                 "usage": {"inputTokens": 10, "outputTokens": 4, "totalTokens": 14},
             }
 
     result = BedrockCompletionProvider(Client()).complete(_request())
 
-    assert result.content == '{"ok":true}'
+    assert json.loads(result.content) == {"ok": True}
     assert result.returned_model is None
     assert result.usage.total_tokens == 14
     assert captured["modelId"] == "eu.anthropic.claude-sonnet-5"
-    system = captured["system"]
-    assert isinstance(system, list)
-    assert system[0] == {"text": "system"}
-    schema_instruction = system[1]["text"]
-    assert isinstance(schema_instruction, str)
-    assert json.loads(schema_instruction.split("\n", maxsplit=1)[1]) == {"type": "object"}
+    assert captured["system"] == [{"text": "system"}]
     assert captured["messages"] == [{"role": "user", "content": [{"text": "user"}]}]
-    assert "outputConfig" not in captured
+    tool_config = captured["toolConfig"]
+    assert isinstance(tool_config, dict)
+    tool_spec = tool_config["tools"][0]["toolSpec"]
+    assert tool_spec["name"] == "emit_result"
+    assert tool_spec["inputSchema"] == {"json": {"type": "object"}}
+    assert tool_config["toolChoice"] == {"tool": {"name": "emit_result"}}
 
 
 def test_bedrock_adapter_rejects_truncated_or_filtered_response() -> None:

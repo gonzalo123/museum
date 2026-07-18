@@ -11,10 +11,16 @@ from pydantic import ValidationError
 import exhibitions.build as exhibition_build
 from blender.complete_models import CompleteMuseumResult
 from blender.complete_pipeline import build_complete_museum
+from exhibitions.delete import (
+    delete_exhibition,
+    list_registered_exhibitions,
+    set_exhibition_status,
+)
 from exhibitions.errors import ExhibitionError
 from exhibitions.models import AuthoringRegistry
 from exhibitions.publish import publish_exhibitions
 from exhibitions.verify import verify_exhibition_bundle
+from planning.revisions.service import initialize_history
 
 from .blender_fixture import build_blender_slice_inputs
 from .test_complete_pipeline import _fake_complete_blender
@@ -127,6 +133,105 @@ def test_two_exhibitions_build_isolated_bundles_and_publish_only_public_entries(
         ]
         == "primera"
     )
+
+
+def test_delete_previews_then_removes_registry_entry_and_generated_paths(
+    tmp_path: Path,
+) -> None:
+    plan_path, catalog_path = build_blender_slice_inputs(tmp_path)
+    cover = tmp_path / "exhibitions/primera/cover.png"
+    cover.parent.mkdir(parents=True)
+    Image.new("RGB", (320, 180), "navy").save(cover)
+
+    history_path = tmp_path / "output/plans/primera"
+    initialize_history(history_path, "primera", plan_path, catalog_path)
+
+    registry_path = tmp_path / "exhibitions/index.json"
+    registry_path.write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "exhibitions": [
+                    {
+                        "slug": "primera",
+                        "status": "draft",
+                        "summary": "Primera exposición.",
+                        "plan_path": (
+                            history_path / "revisions/museum-plan.v0001.json"
+                        )
+                        .relative_to(tmp_path)
+                        .as_posix(),
+                        "cover_source": cover.relative_to(tmp_path).as_posix(),
+                        "localizations": {},
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    output_root = tmp_path / "output/exhibitions"
+    public_root = tmp_path / "public/exhibitions"
+    proposal_root = tmp_path / "output/proposals/exhibitions"
+    (proposal_root / "primera/v0001").mkdir(parents=True)
+
+    preview = delete_exhibition(
+        registry_path,
+        "primera",
+        output_root=output_root,
+        public_root=public_root,
+        proposal_output_root=proposal_root,
+        repository_root=tmp_path,
+        dry_run=True,
+    )
+    assert preview.dry_run is True
+    assert history_path.resolve() in preview.removed_paths
+    assert cover.parent.resolve() in preview.removed_paths
+    assert (proposal_root / "primera").resolve() in preview.removed_paths
+    assert [d.slug for d in list_registered_exhibitions(registry_path)] == ["primera"]
+    assert history_path.exists()
+
+    result = delete_exhibition(
+        registry_path,
+        "primera",
+        output_root=output_root,
+        public_root=public_root,
+        proposal_output_root=proposal_root,
+        repository_root=tmp_path,
+        dry_run=False,
+    )
+    assert result.dry_run is False
+    assert list_registered_exhibitions(registry_path) == []
+    assert not history_path.exists()
+    assert not cover.parent.exists()
+    assert not (proposal_root / "primera").exists()
+    assert json.loads((public_root / "index.json").read_text(encoding="utf-8"))["exhibitions"] == []
+
+    with pytest.raises(ExhibitionError, match="EXHIBITION_NOT_FOUND"):
+        delete_exhibition(registry_path, "primera", repository_root=tmp_path)
+
+
+def test_set_status_flips_registry_entry(tmp_path: Path) -> None:
+    plan_path, _ = build_blender_slice_inputs(tmp_path)
+    cover = tmp_path / "cover.png"
+    Image.new("RGB", (320, 180), "navy").save(cover)
+    registry_path = tmp_path / "exhibitions/index.json"
+    registry_path.parent.mkdir(parents=True)
+    registry_path.write_text(
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "exhibitions": [_definition("primera", "draft", plan_path, cover, tmp_path)],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    updated = set_exhibition_status(registry_path, "primera", "published")
+    assert updated.status == "published"
+    assert [d.status for d in list_registered_exhibitions(registry_path)] == ["published"]
+
+    with pytest.raises(ExhibitionError, match="EXHIBITION_NOT_FOUND"):
+        set_exhibition_status(registry_path, "otra", "draft")
 
 
 def _definition(
