@@ -1,14 +1,10 @@
 # Building a virtual museum with AI, Python, Blender and Three.js
 
-![AI-curated virtual museum](exhibitions/ninfas/cover.png)
-
 I had never used Blender before starting this project. I knew what it was, of course, but if you had asked me to create a room, place paintings on the walls, configure materials and lights, add cameras and export everything as a GLB file, I would not have known where to start.
-
-That made Blender a perfect tool for this experiment.
 
 I have been exploring AI agents for a while, especially the idea of using an LLM not only to generate text, but to operate existing tools and create real artifacts. What if I could describe an exhibition in natural language and use AI to help me turn it into a museum that people can actually visit?
 
-That is the idea behind this PoC.
+![AI-curated virtual museum](exhibitions/ninfas/cover.png)
 
 The project starts with a local export of my Notion database about nineteenth-century mythological painting. It contains artwork metadata, images and my own notes. Claude on AWS Bedrock researches that collection and proposes an exhibition. Python validates the proposal and translates it into a deterministic build specification. Blender creates the rooms, paintings, lights and cameras, and exports the result. Finally, a Three.js application turns the GLB into an interactive museum in the browser.
 
@@ -30,31 +26,17 @@ In both cases the useful pattern is the same: AI handles intent and exploration;
 
 The complete flow looks like this:
 
-```text
-Local Notion export
-        |
-        v
-Normalized artwork catalog
-        |
-        v
-Claude on AWS Bedrock
-  research + curatorial proposal
-        |
-        v
-Validated MuseumPlan JSON
-        |
-        v
-Deterministic Python adapter
-        |
-        v
-Blender Python API (bpy)
-        |
-        +--> museum.blend
-        +--> museum.glb
-        +--> build report
-        |
-        v
-Static Three.js visitor
+```mermaid
+flowchart TD
+    A[Local Notion export] --> B[Normalized artwork catalog]
+    B --> C["Claude on AWS Bedrock<br/>research + curatorial proposal"]
+    C --> D[Validated MuseumPlan JSON]
+    D --> E[Deterministic Python adapter]
+    E --> F[Blender Python API bpy]
+    F --> G[museum.blend]
+    F --> H[museum.glb]
+    F --> I[build report]
+    H --> J[Static Three.js visitor]
 ```
 
 I deliberately split the workflow into stages. Asking an LLM to create a museum in one giant step would be easy to demo and difficult to trust. Here every stage leaves an inspectable artifact behind: the imported catalog, the proposal, the accepted plan, the Blender build specification, the GLB, the content bundle and the final manifest.
@@ -83,6 +65,8 @@ class MuseumPlan(BaseModel):
 ```
 
 A room contains dimensions, atmosphere and artwork placements. A placement contains a wall, a normalized position, a display width, a center height and a lighting intention. The plan says that a painting belongs on the east wall at a certain position. It does not say which Blender mesh operations are required to put it there.
+
+![AI-curated virtual museum](img/demo1.png)
 
 That distinction is the boundary:
 
@@ -160,18 +144,6 @@ Before enabling the **Enter museum** button, the browser verifies the exhibition
 
 The application is static. There is no backend, database, AWS credential, Blender process or LLM call in the browser. Each published exhibition is a self-contained bundle that can be hosted with ordinary static files.
 
-## Testing without Blender and Bedrock
-
-Calling a real LLM and launching Blender for every test would make the suite slow, expensive and unpredictable.
-
-Most of the system therefore runs without either dependency. The Bedrock adapter lives behind a small provider protocol, so tests inject deterministic completions. The Blender boundary can stop after generating the exact command and build specification, or use a fake process that produces controlled artifacts.
-
-The ordinary test suite checks catalog import, model validation, plan revisions, LLM repair, proposal integrity, geometry preparation, transactional publication, browser contracts, navigation and localization without network access or AWS credentials. Real Bedrock and Blender runs are explicit integration gates.
-
-This does not prove that Claude will always curate a brilliant exhibition. It proves that a bad response cannot silently become an invalid museum.
-
-## What is still deliberately simple
-
 This is a PoC, not a general 3D authoring platform.
 
 Rooms are rectangular. Exhibitions contain one or two rooms and up to 24 artworks. The scenography is generated from a small set of themes. Blender operations are intentionally limited, and the visual result is obviously not the work of an experienced 3D artist.
@@ -180,12 +152,12 @@ The source catalog is also very specific: nineteenth-century mythological painti
 
 But the experiment is not really about museums. A museum is only a good excuse to test a broader pattern:
 
-```text
-human intention
-    -> AI-generated structured plan
-    -> deterministic adapter
-    -> existing professional tool
-    -> inspectable artifact
+```mermaid
+flowchart LR
+    A[human intention] --> B[AI-generated structured plan]
+    B --> C[deterministic adapter]
+    C --> D[existing professional tool]
+    D --> E[inspectable artifact]
 ```
 
 The professional tool could be Blender, a DAW, a CAD application, a video editor or a spreadsheet engine. The model does not need to replace the tool. It can provide a new interface to it.
@@ -200,15 +172,6 @@ AI did not make the engineering disappear. In fact, most of the project is about
 
 That is the part I find interesting. AI is not only a faster way to write the software we already know how to write. It can be a bridge into tools and domains that were previously outside our reach.
 
-## Tech stack
-
-- Python 3.13, Pydantic, Pillow, pytest, Ruff and mypy
-- AWS Bedrock with Claude for exhibition discovery and curation
-- Blender 4.5+ and its `bpy` Python API for scene generation
-- TypeScript, Vite and Three.js for the interactive visitor
-- Vitest and Playwright for browser testing
-- `uv` for Python dependency management
-
-And that is all. I started with a collection of paintings, an idea and no Blender experience. The result is an AI-curated museum, a real `.blend` file and a browser experience generated through a pipeline I can inspect, test and run again.
+Demo: https://gonzalo123.github.io/museum
 
 Full source code is available in this repository.
